@@ -7,7 +7,7 @@ MoMo Notch 是以 SwiftUI 和 AppKit 製作的 macOS 瀏海工具，提供音樂
 ## 系統需求
 
 - macOS 14.6 或以上。
-- 建置需要 Xcode 26 或以上（Swift 6.2 或以上）的開發工具與網路連線，以下載 Swift 套件。
+- 建置需要 Xcode 27 或以上（Swift 6.4 或以上）的開發工具與網路連線，以下載 Swift 套件。
 - 目前以 Apple Silicon 為主要測試平台。
 
 ## 建置與安裝

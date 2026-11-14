@@ -2,14 +2,14 @@
 
 ## 自動測試
 
-使用 Xcode 26 或以上（Swift 6.2 或以上）的開發工具執行：
+使用 Xcode 27 或以上（Swift 6.4 或以上）的開發工具執行：
 
 ```sh
 swift test
 scripts/build-app.sh release
 ```
 
-CI 設定為在 macOS 15 執行建置、測試及 App 打包。CI 的實際結果以該次執行紀錄為準。
+CI 使用 GitHub 的 `xcode-27` 映像執行建置、測試及 App 打包。CI 的實際結果以該次執行紀錄為準。SwiftTerm 1.99.3 雖標示較早的最低工具版本，本次確認 Swift 6.2 無法編譯其部分陣列運算，故目前建置要求 Swift 6.4。
 
 ## 功能與操作檢查
 

@@ -6,14 +6,17 @@ on:
 
 jobs:
   build-and-test:
-    runs-on: macos-15
+    runs-on: xcode-27
+    env:
+      MOMO_NOTCH_SWIFT_BUILD_DIR: ${{ github.workspace }}/.build
+      MOMO_NOTCH_BUILD_SYSTEM: native
     steps:
       - uses: actions/checkout@v4
-      - name: Select Xcode 26.2
-        run: sudo xcode-select -s /Applications/Xcode_26.2.app
+      - name: Toolchain
+        run: swift --version
       - name: Build
-        run: swift build --configuration release
+        run: swift build --build-system native --configuration release
       - name: Test
-        run: swift test
+        run: swift test --build-system native
       - name: Package application
         run: scripts/build-app.sh release
