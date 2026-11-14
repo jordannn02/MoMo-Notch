@@ -1,0 +1,996 @@
+{
+  "scope": "指定工具頁與小工具 Swift 檔；包含按鈕及選單項目，不代表全專案覆蓋",
+  "verification": "僅來源碼盤點，尚未進行 GUI 驗證",
+  "entries": [
+    {
+      "page": "音樂／主面板",
+      "source": "Sources/MoMoNotch/NookWidgets.swift",
+      "action": "開啟 Music 或 Spotify",
+      "safe_test_strategy": "以測試環境觀察按鈕，不實際開啟外部程式或網頁。",
+      "side_effects": "啟動外部 App／瀏覽器；音樂 App 成功啟動後連線媒體服務。",
+      "disabled_or_visibility": "僅在無播放資訊時顯示；音樂 App 依已安裝結果顯示。",
+      "status": "static_review_only"
+    },
+    {
+      "page": "音樂／主面板",
+      "source": "Sources/MoMoNotch/NookWidgets.swift",
+      "action": "開啟 YouTube",
+      "safe_test_strategy": "以測試環境觀察按鈕，不實際開啟外部程式或網頁。",
+      "side_effects": "啟動外部 App／瀏覽器；音樂 App 成功啟動後連線媒體服務。",
+      "disabled_or_visibility": "僅在無播放資訊時顯示；音樂 App 依已安裝結果顯示。",
+      "status": "static_review_only"
+    },
+    {
+      "page": "音樂／主面板",
+      "source": "Sources/MoMoNotch/NookWidgets.swift",
+      "action": "上一首",
+      "safe_test_strategy": "以可控制的測試播放器及測試曲目驗證。",
+      "side_effects": "改變媒體播放狀態或曲目。",
+      "disabled_or_visibility": "有媒體標題時顯示。上一首與下一首已設定 22 × 34 點擊框，待實機驗證。",
+      "status": "static_review_only"
+    },
+    {
+      "page": "音樂／主面板",
+      "source": "Sources/MoMoNotch/NookWidgets.swift",
+      "action": "播放或暫停",
+      "safe_test_strategy": "以可控制的測試播放器及測試曲目驗證。",
+      "side_effects": "改變媒體播放狀態或曲目。",
+      "disabled_or_visibility": "有媒體標題時顯示。上一首與下一首已設定 22 × 34 點擊框，待實機驗證。",
+      "status": "static_review_only"
+    },
+    {
+      "page": "音樂／主面板",
+      "source": "Sources/MoMoNotch/NookWidgets.swift",
+      "action": "下一首",
+      "safe_test_strategy": "以可控制的測試播放器及測試曲目驗證。",
+      "side_effects": "改變媒體播放狀態或曲目。",
+      "disabled_or_visibility": "有媒體標題時顯示。上一首與下一首已設定 22 × 34 點擊框，待實機驗證。",
+      "status": "static_review_only"
+    },
+    {
+      "page": "抽屜",
+      "source": "Sources/MoMoNotch/Workspaces.swift",
+      "action": "全選或取消全選",
+      "safe_test_strategy": "使用隔離測試項目，觀察選取與檢視變化。",
+      "side_effects": "改變畫面選取或檢視模式。",
+      "disabled_or_visibility": "抽屜有項目時顯示。",
+      "status": "static_review_only"
+    },
+    {
+      "page": "抽屜",
+      "source": "Sources/MoMoNotch/Workspaces.swift",
+      "action": "切換檢視",
+      "safe_test_strategy": "使用隔離測試項目，觀察選取與檢視變化。",
+      "side_effects": "改變畫面選取或檢視模式。",
+      "disabled_or_visibility": "抽屜有項目時顯示。",
+      "status": "static_review_only"
+    },
+    {
+      "page": "抽屜",
+      "source": "Sources/MoMoNotch/Workspaces.swift",
+      "action": "貼入",
+      "safe_test_strategy": "使用測試剪貼簿與隔離抽屜。",
+      "side_effects": "將剪貼簿內容加入抽屜。",
+      "disabled_or_visibility": "下方貼入按鈕於抽屜有項目時顯示。",
+      "status": "static_review_only"
+    },
+    {
+      "page": "抽屜",
+      "source": "Sources/MoMoNotch/Workspaces.swift",
+      "action": "選單：從剪貼簿貼入",
+      "safe_test_strategy": "使用測試剪貼簿與隔離抽屜。",
+      "side_effects": "將剪貼簿內容加入抽屜。",
+      "disabled_or_visibility": "下方貼入按鈕於抽屜有項目時顯示。",
+      "status": "static_review_only"
+    },
+    {
+      "page": "抽屜",
+      "source": "Sources/MoMoNotch/Workspaces.swift",
+      "action": "加入檔案",
+      "safe_test_strategy": "開啟選擇器後取消，或選隔離測試檔。",
+      "side_effects": "可能開啟檔案對話框並加入抽屜。",
+      "disabled_or_visibility": "無明確停用條件",
+      "status": "static_review_only"
+    },
+    {
+      "page": "抽屜",
+      "source": "Sources/MoMoNotch/Workspaces.swift",
+      "action": "選單：加入檔案",
+      "safe_test_strategy": "開啟選擇器後取消，或選隔離測試檔。",
+      "side_effects": "可能開啟檔案對話框並加入抽屜。",
+      "disabled_or_visibility": "無明確停用條件",
+      "status": "static_review_only"
+    },
+    {
+      "page": "抽屜",
+      "source": "Sources/MoMoNotch/Workspaces.swift",
+      "action": "AirDrop",
+      "safe_test_strategy": "只開啟分享介面，取消且不傳送。",
+      "side_effects": "開啟系統分享面板，可能對外傳送。",
+      "disabled_or_visibility": "工具列及選單在空抽屜時停用。",
+      "status": "static_review_only"
+    },
+    {
+      "page": "抽屜",
+      "source": "Sources/MoMoNotch/Workspaces.swift",
+      "action": "選單：AirDrop 傳送",
+      "safe_test_strategy": "只開啟分享介面，取消且不傳送。",
+      "side_effects": "開啟系統分享面板，可能對外傳送。",
+      "disabled_or_visibility": "工具列及選單在空抽屜時停用。",
+      "status": "static_review_only"
+    },
+    {
+      "page": "抽屜",
+      "source": "Sources/MoMoNotch/Workspaces.swift",
+      "action": "項目選單：AirDrop",
+      "safe_test_strategy": "只開啟分享介面，取消且不傳送。",
+      "side_effects": "開啟系統分享面板，可能對外傳送。",
+      "disabled_or_visibility": "項目存在時可開啟該項目選單。",
+      "status": "static_review_only"
+    },
+    {
+      "page": "抽屜",
+      "source": "Sources/MoMoNotch/Workspaces.swift",
+      "action": "清空抽屜",
+      "safe_test_strategy": "僅用隔離測試項目確認後清除。",
+      "side_effects": "移除抽屜紀錄。",
+      "disabled_or_visibility": "工具列及選單在空抽屜時停用。",
+      "status": "static_review_only"
+    },
+    {
+      "page": "抽屜",
+      "source": "Sources/MoMoNotch/Workspaces.swift",
+      "action": "選單：清空抽屜",
+      "safe_test_strategy": "僅用隔離測試項目確認後清除。",
+      "side_effects": "移除抽屜紀錄。",
+      "disabled_or_visibility": "工具列及選單在空抽屜時停用。",
+      "status": "static_review_only"
+    },
+    {
+      "page": "抽屜",
+      "source": "Sources/MoMoNotch/Workspaces.swift",
+      "action": "項目選單：從抽屜移除",
+      "safe_test_strategy": "僅用隔離測試項目確認後清除。",
+      "side_effects": "移除抽屜紀錄。",
+      "disabled_or_visibility": "項目存在時可開啟該項目選單。",
+      "status": "static_review_only"
+    },
+    {
+      "page": "抽屜",
+      "source": "Sources/MoMoNotch/Workspaces.swift",
+      "action": "開啟口袋",
+      "safe_test_strategy": "用隔離測試檔，確認視窗後關閉。",
+      "side_effects": "開啟口袋視窗。",
+      "disabled_or_visibility": "選單於空抽屜停用。",
+      "status": "static_review_only"
+    },
+    {
+      "page": "抽屜",
+      "source": "Sources/MoMoNotch/Workspaces.swift",
+      "action": "選單：開啟口袋",
+      "safe_test_strategy": "用隔離測試檔，確認視窗後關閉。",
+      "side_effects": "開啟口袋視窗。",
+      "disabled_or_visibility": "選單於空抽屜停用。",
+      "status": "static_review_only"
+    },
+    {
+      "page": "抽屜",
+      "source": "Sources/MoMoNotch/Workspaces.swift",
+      "action": "項目選單：移到新口袋",
+      "safe_test_strategy": "用隔離測試檔，確認視窗後關閉。",
+      "side_effects": "開啟口袋視窗。",
+      "disabled_or_visibility": "項目存在時可開啟該項目選單。",
+      "status": "static_review_only"
+    },
+    {
+      "page": "抽屜",
+      "source": "Sources/MoMoNotch/Workspaces.swift",
+      "action": "抽屜選項選單",
+      "safe_test_strategy": "開啟後收合，不執行選單項目。",
+      "side_effects": "只顯示選單。",
+      "disabled_or_visibility": "圖示目標偏小。",
+      "status": "static_review_only"
+    },
+    {
+      "page": "抽屜",
+      "source": "Sources/MoMoNotch/Workspaces.swift",
+      "action": "項目選單：開啟",
+      "safe_test_strategy": "使用隔離測試檔。",
+      "side_effects": "開啟檔案或 Finder。",
+      "disabled_or_visibility": "項目存在時可開啟該項目選單。",
+      "status": "static_review_only"
+    },
+    {
+      "page": "抽屜",
+      "source": "Sources/MoMoNotch/Workspaces.swift",
+      "action": "項目選單：在 Finder 顯示",
+      "safe_test_strategy": "使用隔離測試檔。",
+      "side_effects": "開啟檔案或 Finder。",
+      "disabled_or_visibility": "項目存在時可開啟該項目選單。",
+      "status": "static_review_only"
+    },
+    {
+      "page": "剪貼簿",
+      "source": "Sources/MoMoNotch/Workspaces.swift",
+      "action": "只顯示釘選或顯示全部",
+      "safe_test_strategy": "使用隔離測試紀錄切換並觀察；選單開啟後收合。",
+      "side_effects": "變更畫面篩選或顯示選單。",
+      "disabled_or_visibility": "紀錄啟用時顯示。",
+      "status": "static_review_only"
+    },
+    {
+      "page": "剪貼簿",
+      "source": "Sources/MoMoNotch/Workspaces.swift",
+      "action": "剪貼簿選項選單",
+      "safe_test_strategy": "使用隔離測試紀錄切換並觀察；選單開啟後收合。",
+      "side_effects": "變更畫面篩選或顯示選單。",
+      "disabled_or_visibility": "紀錄啟用時顯示。",
+      "status": "static_review_only"
+    },
+    {
+      "page": "剪貼簿",
+      "source": "Sources/MoMoNotch/Workspaces.swift",
+      "action": "啟用剪貼簿紀錄",
+      "safe_test_strategy": "僅在隔離設定環境切換並還原。",
+      "side_effects": "改變剪貼簿監看與儲存狀態。",
+      "disabled_or_visibility": "紀錄未啟用時顯示。",
+      "status": "static_review_only"
+    },
+    {
+      "page": "剪貼簿",
+      "source": "Sources/MoMoNotch/Workspaces.swift",
+      "action": "選單：暫停紀錄",
+      "safe_test_strategy": "僅在隔離設定環境切換並還原。",
+      "side_effects": "改變剪貼簿監看與儲存狀態。",
+      "disabled_or_visibility": "無明確停用條件",
+      "status": "static_review_only"
+    },
+    {
+      "page": "剪貼簿",
+      "source": "Sources/MoMoNotch/Workspaces.swift",
+      "action": "選單：清除紀錄",
+      "safe_test_strategy": "僅清除隔離測試資料。",
+      "side_effects": "刪除剪貼簿紀錄。",
+      "disabled_or_visibility": "無明確停用條件",
+      "status": "static_review_only"
+    },
+    {
+      "page": "剪貼簿",
+      "source": "Sources/MoMoNotch/Workspaces.swift",
+      "action": "項目移除",
+      "safe_test_strategy": "僅清除隔離測試資料。",
+      "side_effects": "刪除剪貼簿紀錄。",
+      "disabled_or_visibility": "無明確停用條件",
+      "status": "static_review_only"
+    },
+    {
+      "page": "剪貼簿",
+      "source": "Sources/MoMoNotch/Workspaces.swift",
+      "action": "項目選單：移除",
+      "safe_test_strategy": "僅清除隔離測試資料。",
+      "side_effects": "刪除剪貼簿紀錄。",
+      "disabled_or_visibility": "無明確停用條件",
+      "status": "static_review_only"
+    },
+    {
+      "page": "剪貼簿",
+      "source": "Sources/MoMoNotch/Workspaces.swift",
+      "action": "項目釘選或取消釘選",
+      "safe_test_strategy": "使用隔離測試項目，必要時還原系統剪貼簿。",
+      "side_effects": "變更釘選狀態或系統剪貼簿。",
+      "disabled_or_visibility": "無明確停用條件",
+      "status": "static_review_only"
+    },
+    {
+      "page": "剪貼簿",
+      "source": "Sources/MoMoNotch/Workspaces.swift",
+      "action": "項目選單：釘選或取消釘選",
+      "safe_test_strategy": "使用隔離測試項目，必要時還原系統剪貼簿。",
+      "side_effects": "變更釘選狀態或系統剪貼簿。",
+      "disabled_or_visibility": "無明確停用條件",
+      "status": "static_review_only"
+    },
+    {
+      "page": "剪貼簿",
+      "source": "Sources/MoMoNotch/Workspaces.swift",
+      "action": "項目選單：複製",
+      "safe_test_strategy": "使用隔離測試項目，必要時還原系統剪貼簿。",
+      "side_effects": "變更釘選狀態或系統剪貼簿。",
+      "disabled_or_visibility": "無明確停用條件",
+      "status": "static_review_only"
+    },
+    {
+      "page": "行事曆",
+      "source": "Sources/MoMoNotch/Workspaces.swift",
+      "action": "Allow Access",
+      "safe_test_strategy": "不授予實際帳號權限；用測試帳號或檢查權限提示後取消。",
+      "side_effects": "要求系統日曆權限。",
+      "disabled_or_visibility": "未授權時顯示。",
+      "status": "static_review_only"
+    },
+    {
+      "page": "行事曆",
+      "source": "Sources/MoMoNotch/Workspaces.swift",
+      "action": "New Event",
+      "safe_test_strategy": "進入草稿、切換日期並取消。",
+      "side_effects": "變更日曆活動草稿。",
+      "disabled_or_visibility": "行事曆已授權時顯示。",
+      "status": "static_review_only"
+    },
+    {
+      "page": "行事曆",
+      "source": "Sources/MoMoNotch/Workspaces.swift",
+      "action": "新增活動",
+      "safe_test_strategy": "進入草稿、切換日期並取消。",
+      "side_effects": "變更日曆活動草稿。",
+      "disabled_or_visibility": "行事曆已授權時顯示。",
+      "status": "static_review_only"
+    },
+    {
+      "page": "行事曆",
+      "source": "Sources/MoMoNotch/Workspaces.swift",
+      "action": "Today",
+      "safe_test_strategy": "進入草稿、切換日期並取消。",
+      "side_effects": "變更日曆活動草稿。",
+      "disabled_or_visibility": "儲存中停用。",
+      "status": "static_review_only"
+    },
+    {
+      "page": "行事曆",
+      "source": "Sources/MoMoNotch/Workspaces.swift",
+      "action": "Tomorrow",
+      "safe_test_strategy": "進入草稿、切換日期並取消。",
+      "side_effects": "變更日曆活動草稿。",
+      "disabled_or_visibility": "儲存中停用。",
+      "status": "static_review_only"
+    },
+    {
+      "page": "行事曆",
+      "source": "Sources/MoMoNotch/Workspaces.swift",
+      "action": "+1 Week",
+      "safe_test_strategy": "進入草稿、切換日期並取消。",
+      "side_effects": "變更日曆活動草稿。",
+      "disabled_or_visibility": "儲存中停用。",
+      "status": "static_review_only"
+    },
+    {
+      "page": "行事曆",
+      "source": "Sources/MoMoNotch/Workspaces.swift",
+      "action": "取消",
+      "safe_test_strategy": "進入草稿、切換日期並取消。",
+      "side_effects": "變更日曆活動草稿。",
+      "disabled_or_visibility": "取消在 saving 時停用。",
+      "status": "static_review_only"
+    },
+    {
+      "page": "行事曆",
+      "source": "Sources/MoMoNotch/Workspaces.swift",
+      "action": "開啟活動連結",
+      "safe_test_strategy": "使用測試活動；不開啟未知外部網址。",
+      "side_effects": "開啟外部網址或行事曆 App。",
+      "disabled_or_visibility": "活動連結按鈕僅在活動有網址時顯示。",
+      "status": "static_review_only"
+    },
+    {
+      "page": "行事曆",
+      "source": "Sources/MoMoNotch/Workspaces.swift",
+      "action": "開啟系統行事曆",
+      "safe_test_strategy": "使用測試活動；不開啟未知外部網址。",
+      "side_effects": "開啟外部網址或行事曆 App。",
+      "disabled_or_visibility": "行事曆已授權時顯示。",
+      "status": "static_review_only"
+    },
+    {
+      "page": "行事曆",
+      "source": "Sources/MoMoNotch/Workspaces.swift",
+      "action": "月份選單",
+      "safe_test_strategy": "切換月份與日期，觀察畫面。",
+      "side_effects": "變更畫面日期，觸發資料重新整理。",
+      "disabled_or_visibility": "無明確停用條件",
+      "status": "static_review_only"
+    },
+    {
+      "page": "行事曆",
+      "source": "Sources/MoMoNotch/Workspaces.swift",
+      "action": "上個月",
+      "safe_test_strategy": "切換月份與日期，觀察畫面。",
+      "side_effects": "變更畫面日期，觸發資料重新整理。",
+      "disabled_or_visibility": "無明確停用條件",
+      "status": "static_review_only"
+    },
+    {
+      "page": "行事曆",
+      "source": "Sources/MoMoNotch/Workspaces.swift",
+      "action": "這個月",
+      "safe_test_strategy": "切換月份與日期，觀察畫面。",
+      "side_effects": "變更畫面日期，觸發資料重新整理。",
+      "disabled_or_visibility": "無明確停用條件",
+      "status": "static_review_only"
+    },
+    {
+      "page": "行事曆",
+      "source": "Sources/MoMoNotch/Workspaces.swift",
+      "action": "下個月",
+      "safe_test_strategy": "切換月份與日期，觀察畫面。",
+      "side_effects": "變更畫面日期，觸發資料重新整理。",
+      "disabled_or_visibility": "無明確停用條件",
+      "status": "static_review_only"
+    },
+    {
+      "page": "行事曆",
+      "source": "Sources/MoMoNotch/Workspaces.swift",
+      "action": "日期格",
+      "safe_test_strategy": "切換月份與日期，觀察畫面。",
+      "side_effects": "變更畫面日期，觸發資料重新整理。",
+      "disabled_or_visibility": "無明確停用條件",
+      "status": "static_review_only"
+    },
+    {
+      "page": "行事曆",
+      "source": "Sources/MoMoNotch/Workspaces.swift",
+      "action": "時間長度選單",
+      "safe_test_strategy": "在活動草稿操作，最後取消。",
+      "side_effects": "變更草稿時間或日曆。",
+      "disabled_or_visibility": "saving 時停用。",
+      "status": "static_review_only"
+    },
+    {
+      "page": "行事曆",
+      "source": "Sources/MoMoNotch/Workspaces.swift",
+      "action": "15 min",
+      "safe_test_strategy": "在活動草稿操作，最後取消。",
+      "side_effects": "變更草稿時間或日曆。",
+      "disabled_or_visibility": "saving 時停用。",
+      "status": "static_review_only"
+    },
+    {
+      "page": "行事曆",
+      "source": "Sources/MoMoNotch/Workspaces.swift",
+      "action": "30 min",
+      "safe_test_strategy": "在活動草稿操作，最後取消。",
+      "side_effects": "變更草稿時間或日曆。",
+      "disabled_or_visibility": "saving 時停用。",
+      "status": "static_review_only"
+    },
+    {
+      "page": "行事曆",
+      "source": "Sources/MoMoNotch/Workspaces.swift",
+      "action": "45 min",
+      "safe_test_strategy": "在活動草稿操作，最後取消。",
+      "side_effects": "變更草稿時間或日曆。",
+      "disabled_or_visibility": "saving 時停用。",
+      "status": "static_review_only"
+    },
+    {
+      "page": "行事曆",
+      "source": "Sources/MoMoNotch/Workspaces.swift",
+      "action": "60 min",
+      "safe_test_strategy": "在活動草稿操作，最後取消。",
+      "side_effects": "變更草稿時間或日曆。",
+      "disabled_or_visibility": "saving 時停用。",
+      "status": "static_review_only"
+    },
+    {
+      "page": "行事曆",
+      "source": "Sources/MoMoNotch/Workspaces.swift",
+      "action": "90 min",
+      "safe_test_strategy": "在活動草稿操作，最後取消。",
+      "side_effects": "變更草稿時間或日曆。",
+      "disabled_or_visibility": "saving 時停用。",
+      "status": "static_review_only"
+    },
+    {
+      "page": "行事曆",
+      "source": "Sources/MoMoNotch/Workspaces.swift",
+      "action": "120 min",
+      "safe_test_strategy": "在活動草稿操作，最後取消。",
+      "side_effects": "變更草稿時間或日曆。",
+      "disabled_or_visibility": "saving 時停用。",
+      "status": "static_review_only"
+    },
+    {
+      "page": "行事曆",
+      "source": "Sources/MoMoNotch/Workspaces.swift",
+      "action": "180 min",
+      "safe_test_strategy": "在活動草稿操作，最後取消。",
+      "side_effects": "變更草稿時間或日曆。",
+      "disabled_or_visibility": "saving 時停用。",
+      "status": "static_review_only"
+    },
+    {
+      "page": "行事曆",
+      "source": "Sources/MoMoNotch/Workspaces.swift",
+      "action": "日曆選單",
+      "safe_test_strategy": "在活動草稿操作，最後取消。",
+      "side_effects": "變更草稿時間或日曆。",
+      "disabled_or_visibility": "saving 時停用。",
+      "status": "static_review_only"
+    },
+    {
+      "page": "行事曆",
+      "source": "Sources/MoMoNotch/Workspaces.swift",
+      "action": "選擇日曆",
+      "safe_test_strategy": "在活動草稿操作，最後取消。",
+      "side_effects": "變更草稿時間或日曆。",
+      "disabled_or_visibility": "saving 時停用。",
+      "status": "static_review_only"
+    },
+    {
+      "page": "行事曆",
+      "source": "Sources/MoMoNotch/Workspaces.swift",
+      "action": "Add Event",
+      "safe_test_strategy": "僅用隔離測試日曆建立測試活動並核對清理。",
+      "side_effects": "寫入行事曆活動。",
+      "disabled_or_visibility": "saving、標題空白或未選日曆時停用。",
+      "status": "static_review_only"
+    },
+    {
+      "page": "口袋",
+      "source": "Sources/MoMoNotch/Workspaces.swift",
+      "action": "加入抽屜",
+      "safe_test_strategy": "使用隔離測試檔案與口袋。",
+      "side_effects": "變更抽屜或口袋項目。",
+      "disabled_or_visibility": "無明確停用條件",
+      "status": "static_review_only"
+    },
+    {
+      "page": "口袋",
+      "source": "Sources/MoMoNotch/Workspaces.swift",
+      "action": "項目選單：從口袋移除",
+      "safe_test_strategy": "使用隔離測試檔案與口袋。",
+      "side_effects": "變更抽屜或口袋項目。",
+      "disabled_or_visibility": "無明確停用條件",
+      "status": "static_review_only"
+    },
+    {
+      "page": "提詞機",
+      "source": "Sources/MoMoNotch/Workspaces.swift",
+      "action": "稿件選單",
+      "safe_test_strategy": "使用隔離測試稿件，檢查播放、編輯和固定狀態。",
+      "side_effects": "稿件自動儲存；重設播放位置；變更視窗固定狀態。",
+      "disabled_or_visibility": "無明確停用條件",
+      "status": "static_review_only"
+    },
+    {
+      "page": "提詞機",
+      "source": "Sources/MoMoNotch/Workspaces.swift",
+      "action": "編輯稿件",
+      "safe_test_strategy": "使用隔離測試稿件，檢查播放、編輯和固定狀態。",
+      "side_effects": "稿件自動儲存；重設播放位置；變更視窗固定狀態。",
+      "disabled_or_visibility": "無明確停用條件",
+      "status": "static_review_only"
+    },
+    {
+      "page": "提詞機",
+      "source": "Sources/MoMoNotch/Workspaces.swift",
+      "action": "完成",
+      "safe_test_strategy": "使用隔離測試稿件，檢查播放、編輯和固定狀態。",
+      "side_effects": "稿件自動儲存；重設播放位置；變更視窗固定狀態。",
+      "disabled_or_visibility": "無明確停用條件",
+      "status": "static_review_only"
+    },
+    {
+      "page": "提詞機",
+      "source": "Sources/MoMoNotch/Workspaces.swift",
+      "action": "回到稿件開頭",
+      "safe_test_strategy": "使用隔離測試稿件，檢查播放、編輯和固定狀態。",
+      "side_effects": "稿件自動儲存；重設播放位置；變更視窗固定狀態。",
+      "disabled_or_visibility": "無明確停用條件",
+      "status": "static_review_only"
+    },
+    {
+      "page": "提詞機",
+      "source": "Sources/MoMoNotch/Workspaces.swift",
+      "action": "固定或解除固定",
+      "safe_test_strategy": "使用隔離測試稿件，檢查播放、編輯和固定狀態。",
+      "side_effects": "稿件自動儲存；重設播放位置；變更視窗固定狀態。",
+      "disabled_or_visibility": "無明確停用條件",
+      "status": "static_review_only"
+    },
+    {
+      "page": "提詞機",
+      "source": "Sources/MoMoNotch/Workspaces.swift",
+      "action": "Voice",
+      "safe_test_strategy": "確認顯示停用提示。",
+      "side_effects": "尚未提供語音跟讀。",
+      "disabled_or_visibility": "永遠停用。",
+      "status": "static_review_only"
+    },
+    {
+      "page": "提詞機",
+      "source": "Sources/MoMoNotch/Workspaces.swift",
+      "action": "播放或暫停",
+      "safe_test_strategy": "用測試稿件測試各控制與邊界值。",
+      "side_effects": "變更播放狀態與顯示設定。",
+      "disabled_or_visibility": "稿件空白或編輯中時播放停用；調整鈕到邊界停用。調整鈕已設定 22 × 24 點擊框，待實機驗證。",
+      "status": "static_review_only"
+    },
+    {
+      "page": "提詞機",
+      "source": "Sources/MoMoNotch/Workspaces.swift",
+      "action": "速度降低",
+      "safe_test_strategy": "用測試稿件測試各控制與邊界值。",
+      "side_effects": "變更播放狀態與顯示設定。",
+      "disabled_or_visibility": "到對應調整範圍邊界時停用；按鈕框為 22 × 24，待實機驗證。",
+      "status": "static_review_only"
+    },
+    {
+      "page": "提詞機",
+      "source": "Sources/MoMoNotch/Workspaces.swift",
+      "action": "速度增加",
+      "safe_test_strategy": "用測試稿件測試各控制與邊界值。",
+      "side_effects": "變更播放狀態與顯示設定。",
+      "disabled_or_visibility": "到對應調整範圍邊界時停用；按鈕框為 22 × 24，待實機驗證。",
+      "status": "static_review_only"
+    },
+    {
+      "page": "提詞機",
+      "source": "Sources/MoMoNotch/Workspaces.swift",
+      "action": "字級降低",
+      "safe_test_strategy": "用測試稿件測試各控制與邊界值。",
+      "side_effects": "變更播放狀態與顯示設定。",
+      "disabled_or_visibility": "到對應調整範圍邊界時停用；按鈕框為 22 × 24，待實機驗證。",
+      "status": "static_review_only"
+    },
+    {
+      "page": "提詞機",
+      "source": "Sources/MoMoNotch/Workspaces.swift",
+      "action": "字級增加",
+      "safe_test_strategy": "用測試稿件測試各控制與邊界值。",
+      "side_effects": "變更播放狀態與顯示設定。",
+      "disabled_or_visibility": "到對應調整範圍邊界時停用；按鈕框為 22 × 24，待實機驗證。",
+      "status": "static_review_only"
+    },
+    {
+      "page": "計時器",
+      "source": "Sources/MoMoNotch/Utilities/UtilityWorkspaceView.swift",
+      "action": "設定",
+      "safe_test_strategy": "使用短測試時間，結束後重設。",
+      "side_effects": "變更計時狀態。",
+      "disabled_or_visibility": "無明確停用條件",
+      "status": "static_review_only"
+    },
+    {
+      "page": "計時器",
+      "source": "Sources/MoMoNotch/Utilities/UtilityWorkspaceView.swift",
+      "action": "開始或暫停",
+      "safe_test_strategy": "使用短測試時間，結束後重設。",
+      "side_effects": "變更計時狀態。",
+      "disabled_or_visibility": "無明確停用條件",
+      "status": "static_review_only"
+    },
+    {
+      "page": "計時器",
+      "source": "Sources/MoMoNotch/Utilities/UtilityWorkspaceView.swift",
+      "action": "重設",
+      "safe_test_strategy": "使用短測試時間，結束後重設。",
+      "side_effects": "變更計時狀態。",
+      "disabled_or_visibility": "無明確停用條件",
+      "status": "static_review_only"
+    },
+    {
+      "page": "計時小工具",
+      "source": "Sources/MoMoNotch/Utilities/UtilityWorkspaceView.swift",
+      "action": "Focus",
+      "safe_test_strategy": "使用短測試時間，轉換動畫期間測試一次並重設。",
+      "side_effects": "變更計時模式、計時狀態或提示音設定。",
+      "disabled_or_visibility": "依 idle／active 與模式切換控制；過場折疊期間需實測點擊歸屬。",
+      "status": "static_review_only"
+    },
+    {
+      "page": "計時小工具",
+      "source": "Sources/MoMoNotch/Utilities/UtilityWorkspaceView.swift",
+      "action": "Break",
+      "safe_test_strategy": "使用短測試時間，轉換動畫期間測試一次並重設。",
+      "side_effects": "變更計時模式、計時狀態或提示音設定。",
+      "disabled_or_visibility": "依 idle／active 與模式切換控制；過場折疊期間需實測點擊歸屬。",
+      "status": "static_review_only"
+    },
+    {
+      "page": "計時小工具",
+      "source": "Sources/MoMoNotch/Utilities/UtilityWorkspaceView.swift",
+      "action": "Start Timer",
+      "safe_test_strategy": "使用短測試時間，轉換動畫期間測試一次並重設。",
+      "side_effects": "變更計時模式、計時狀態或提示音設定。",
+      "disabled_or_visibility": "依 idle／active 與模式切換控制；過場折疊期間需實測點擊歸屬。",
+      "status": "static_review_only"
+    },
+    {
+      "page": "計時小工具",
+      "source": "Sources/MoMoNotch/Utilities/UtilityWorkspaceView.swift",
+      "action": "暫停或繼續",
+      "safe_test_strategy": "使用短測試時間，轉換動畫期間測試一次並重設。",
+      "side_effects": "變更計時模式、計時狀態或提示音設定。",
+      "disabled_or_visibility": "依 idle／active 與模式切換控制；過場折疊期間需實測點擊歸屬。",
+      "status": "static_review_only"
+    },
+    {
+      "page": "計時小工具",
+      "source": "Sources/MoMoNotch/Utilities/UtilityWorkspaceView.swift",
+      "action": "取消計時或停止碼表",
+      "safe_test_strategy": "使用短測試時間，轉換動畫期間測試一次並重設。",
+      "side_effects": "變更計時模式、計時狀態或提示音設定。",
+      "disabled_or_visibility": "依 idle／active 與模式切換控制；過場折疊期間需實測點擊歸屬。",
+      "status": "static_review_only"
+    },
+    {
+      "page": "計時小工具",
+      "source": "Sources/MoMoNotch/Utilities/UtilityWorkspaceView.swift",
+      "action": "提示音切換",
+      "safe_test_strategy": "使用短測試時間，轉換動畫期間測試一次並重設。",
+      "side_effects": "變更計時模式、計時狀態或提示音設定。",
+      "disabled_or_visibility": "依 idle／active 與模式切換控制；過場折疊期間需實測點擊歸屬。",
+      "status": "static_review_only"
+    },
+    {
+      "page": "計時小工具",
+      "source": "Sources/MoMoNotch/Utilities/UtilityWorkspaceView.swift",
+      "action": "開始碼表",
+      "safe_test_strategy": "使用短測試時間，轉換動畫期間測試一次並重設。",
+      "side_effects": "變更計時模式、計時狀態或提示音設定。",
+      "disabled_or_visibility": "依 idle／active 與模式切換控制；過場折疊期間需實測點擊歸屬。",
+      "status": "static_review_only"
+    },
+    {
+      "page": "計時小工具",
+      "source": "Sources/MoMoNotch/Utilities/UtilityWorkspaceView.swift",
+      "action": "模式選單：倒數",
+      "safe_test_strategy": "使用短測試時間，轉換動畫期間測試一次並重設。",
+      "side_effects": "變更計時模式、計時狀態或提示音設定。",
+      "disabled_or_visibility": "依 idle／active 與模式切換控制；過場折疊期間需實測點擊歸屬。",
+      "status": "static_review_only"
+    },
+    {
+      "page": "計時小工具",
+      "source": "Sources/MoMoNotch/Utilities/UtilityWorkspaceView.swift",
+      "action": "模式選單：碼表",
+      "safe_test_strategy": "使用短測試時間，轉換動畫期間測試一次並重設。",
+      "side_effects": "變更計時模式、計時狀態或提示音設定。",
+      "disabled_or_visibility": "依 idle／active 與模式切換控制；過場折疊期間需實測點擊歸屬。",
+      "status": "static_review_only"
+    },
+    {
+      "page": "計時小工具",
+      "source": "Sources/MoMoNotch/Utilities/UtilityWorkspaceView.swift",
+      "action": "模式選單：番茄鐘",
+      "safe_test_strategy": "使用短測試時間，轉換動畫期間測試一次並重設。",
+      "side_effects": "變更計時模式、計時狀態或提示音設定。",
+      "disabled_or_visibility": "依 idle／active 與模式切換控制；過場折疊期間需實測點擊歸屬。",
+      "status": "static_review_only"
+    },
+    {
+      "page": "筆記",
+      "source": "Sources/MoMoNotch/Utilities/UtilityWorkspaceView.swift",
+      "action": "匯出文字檔",
+      "safe_test_strategy": "僅開啟儲存對話框後取消。",
+      "side_effects": "可能寫出文字檔。",
+      "disabled_or_visibility": "無明確停用條件",
+      "status": "static_review_only"
+    },
+    {
+      "page": "待辦",
+      "source": "Sources/MoMoNotch/Utilities/UtilityWorkspaceView.swift",
+      "action": "新增",
+      "safe_test_strategy": "僅建立、操作並刪除隔離測試待辦。",
+      "side_effects": "修改持久化待辦資料。",
+      "disabled_or_visibility": "無明確停用條件",
+      "status": "static_review_only"
+    },
+    {
+      "page": "待辦",
+      "source": "Sources/MoMoNotch/Utilities/UtilityWorkspaceView.swift",
+      "action": "完成或取消完成",
+      "safe_test_strategy": "僅建立、操作並刪除隔離測試待辦。",
+      "side_effects": "修改持久化待辦資料。",
+      "disabled_or_visibility": "無明確停用條件",
+      "status": "static_review_only"
+    },
+    {
+      "page": "待辦",
+      "source": "Sources/MoMoNotch/Utilities/UtilityWorkspaceView.swift",
+      "action": "刪除",
+      "safe_test_strategy": "僅建立、操作並刪除隔離測試待辦。",
+      "side_effects": "修改持久化待辦資料。",
+      "disabled_or_visibility": "無明確停用條件",
+      "status": "static_review_only"
+    },
+    {
+      "page": "待辦小工具",
+      "source": "Sources/MoMoNotch/Utilities/UtilityWorkspaceView.swift",
+      "action": "新增輸入框",
+      "safe_test_strategy": "僅操作隔離測試待辦。",
+      "side_effects": "修改持久化待辦資料。",
+      "disabled_or_visibility": "提交的空白內容會由程式忽略；圖示已設定 22 × 22 點擊框，待實機驗證。",
+      "status": "static_review_only"
+    },
+    {
+      "page": "待辦小工具",
+      "source": "Sources/MoMoNotch/Utilities/UtilityWorkspaceView.swift",
+      "action": "提交新增",
+      "safe_test_strategy": "僅操作隔離測試待辦。",
+      "side_effects": "修改持久化待辦資料。",
+      "disabled_or_visibility": "提交的空白內容會由程式忽略；圖示已設定 22 × 22 點擊框，待實機驗證。",
+      "status": "static_review_only"
+    },
+    {
+      "page": "待辦小工具",
+      "source": "Sources/MoMoNotch/Utilities/UtilityWorkspaceView.swift",
+      "action": "完成項目",
+      "safe_test_strategy": "僅操作隔離測試待辦。",
+      "side_effects": "修改持久化待辦資料。",
+      "disabled_or_visibility": "提交的空白內容會由程式忽略；圖示已設定 22 × 22 點擊框，待實機驗證。",
+      "status": "static_review_only"
+    },
+    {
+      "page": "待辦小工具",
+      "source": "Sources/MoMoNotch/Utilities/UtilityWorkspaceView.swift",
+      "action": "項目選單：刪除",
+      "safe_test_strategy": "僅操作隔離測試待辦。",
+      "side_effects": "修改持久化待辦資料。",
+      "disabled_or_visibility": "提交的空白內容會由程式忽略；圖示已設定 22 × 22 點擊框，待實機驗證。",
+      "status": "static_review_only"
+    },
+    {
+      "page": "鏡子",
+      "source": "Sources/MoMoNotch/Utilities/UtilityWorkspaceView.swift",
+      "action": "啟動相機或停止相機",
+      "safe_test_strategy": "僅在測試環境確認權限提示或狀態，不授予真實權限。",
+      "side_effects": "可能要求相機權限並啟動鏡頭。",
+      "disabled_or_visibility": "無明確停用條件",
+      "status": "static_review_only"
+    },
+    {
+      "page": "舊提詞機",
+      "source": "Sources/MoMoNotch/Utilities/UtilityWorkspaceView.swift",
+      "action": "編輯稿件或完成",
+      "safe_test_strategy": "使用隔離測試稿件，測完還原。",
+      "side_effects": "稿件自動儲存；改變播放位置與狀態。",
+      "disabled_or_visibility": "無明確停用條件。",
+      "status": "static_review_only"
+    },
+    {
+      "page": "舊提詞機",
+      "source": "Sources/MoMoNotch/Utilities/UtilityWorkspaceView.swift",
+      "action": "回到稿件開頭",
+      "safe_test_strategy": "使用隔離測試稿件，測完還原。",
+      "side_effects": "稿件自動儲存；改變播放位置與狀態。",
+      "disabled_or_visibility": "無明確停用條件。",
+      "status": "static_review_only"
+    },
+    {
+      "page": "舊提詞機",
+      "source": "Sources/MoMoNotch/Utilities/UtilityWorkspaceView.swift",
+      "action": "播放或暫停",
+      "safe_test_strategy": "使用隔離測試稿件，測完還原。",
+      "side_effects": "稿件自動儲存；改變播放位置與狀態。",
+      "disabled_or_visibility": "稿件空白或編輯中播放停用。",
+      "status": "static_review_only"
+    },
+    {
+      "page": "捷徑",
+      "source": "Sources/MoMoNotch/Utilities/UtilityWorkspaceView.swift",
+      "action": "重新整理",
+      "safe_test_strategy": "只重新整理；執行須使用已知無副作用的隔離測試捷徑。",
+      "side_effects": "讀取捷徑清單；執行可產生任意捷徑副作用。",
+      "disabled_or_visibility": "無明確停用條件。",
+      "status": "static_review_only"
+    },
+    {
+      "page": "捷徑",
+      "source": "Sources/MoMoNotch/Utilities/UtilityWorkspaceView.swift",
+      "action": "執行",
+      "safe_test_strategy": "只重新整理；執行須使用已知無副作用的隔離測試捷徑。",
+      "side_effects": "讀取捷徑清單；執行可產生任意捷徑副作用。",
+      "disabled_or_visibility": "執行中其他執行鈕停用。",
+      "status": "static_review_only"
+    },
+    {
+      "page": "Agents",
+      "source": "Sources/MoMoNotch/AgentsWorkspaceView.swift",
+      "action": "Progress",
+      "safe_test_strategy": "切換並觀察選取狀態。",
+      "side_effects": "改變頁籤。",
+      "disabled_or_visibility": "無明確停用條件",
+      "status": "static_review_only"
+    },
+    {
+      "page": "Agents",
+      "source": "Sources/MoMoNotch/AgentsWorkspaceView.swift",
+      "action": "Usage",
+      "safe_test_strategy": "切換並觀察選取狀態。",
+      "side_effects": "改變頁籤。",
+      "disabled_or_visibility": "無明確停用條件",
+      "status": "static_review_only"
+    },
+    {
+      "page": "下載與轉檔",
+      "source": "Sources/MoMoNotch/FileToolsWorkspaceView.swift",
+      "action": "關閉錯誤提示",
+      "safe_test_strategy": "用受控錯誤狀態測試。",
+      "side_effects": "清除畫面錯誤訊息。",
+      "disabled_or_visibility": "只有錯誤存在時顯示；圖示已設定 22 × 22 點擊框，待實機驗證。",
+      "status": "static_review_only"
+    },
+    {
+      "page": "下載與轉檔",
+      "source": "Sources/MoMoNotch/FileToolsWorkspaceView.swift",
+      "action": "下載",
+      "safe_test_strategy": "使用本機受控測試網址及隔離下載目錄。",
+      "side_effects": "網路下載、取消工作或開啟 Finder。",
+      "disabled_or_visibility": "網址空白停用下載；取消僅下載中顯示；Finder 僅有 URL 顯示。",
+      "status": "static_review_only"
+    },
+    {
+      "page": "下載與轉檔",
+      "source": "Sources/MoMoNotch/FileToolsWorkspaceView.swift",
+      "action": "取消下載",
+      "safe_test_strategy": "使用本機受控測試網址及隔離下載目錄。",
+      "side_effects": "網路下載、取消工作或開啟 Finder。",
+      "disabled_or_visibility": "網址空白停用下載；取消僅下載中顯示；Finder 僅有 URL 顯示。",
+      "status": "static_review_only"
+    },
+    {
+      "page": "下載與轉檔",
+      "source": "Sources/MoMoNotch/FileToolsWorkspaceView.swift",
+      "action": "在 Finder 顯示",
+      "safe_test_strategy": "使用本機受控測試網址及隔離下載目錄。",
+      "side_effects": "網路下載、取消工作或開啟 Finder。",
+      "disabled_or_visibility": "網址空白停用下載；取消僅下載中顯示；Finder 僅有 URL 顯示。",
+      "status": "static_review_only"
+    },
+    {
+      "page": "下載與轉檔",
+      "source": "Sources/MoMoNotch/FileToolsWorkspaceView.swift",
+      "action": "選擇圖片",
+      "safe_test_strategy": "選檔對話框取消；轉檔使用隔離測試圖片。",
+      "side_effects": "可能讀取圖片並在下載項目資料夾寫出轉檔結果。",
+      "disabled_or_visibility": "未選圖或服務忙碌時停用開始轉檔。",
+      "status": "static_review_only"
+    },
+    {
+      "page": "下載與轉檔",
+      "source": "Sources/MoMoNotch/FileToolsWorkspaceView.swift",
+      "action": "開始轉檔",
+      "safe_test_strategy": "選檔對話框取消；轉檔使用隔離測試圖片。",
+      "side_effects": "可能讀取圖片並在下載項目資料夾寫出轉檔結果。",
+      "disabled_or_visibility": "未選圖或服務忙碌時停用開始轉檔。",
+      "status": "static_review_only"
+    },
+    {
+      "page": "終端機",
+      "source": "Sources/MoMoNotch/Utilities/TerminalSession.swift",
+      "action": "清除畫面",
+      "safe_test_strategy": "僅在隔離測試 shell 執行，先確認無進行中的工作。",
+      "side_effects": "清除顯示、寫入剪貼簿、終止或重啟 shell。",
+      "disabled_or_visibility": "無明確停用條件",
+      "status": "static_review_only"
+    },
+    {
+      "page": "終端機",
+      "source": "Sources/MoMoNotch/Utilities/TerminalSession.swift",
+      "action": "複製選取",
+      "safe_test_strategy": "僅在隔離測試 shell 執行，先確認無進行中的工作。",
+      "side_effects": "清除顯示、寫入剪貼簿、終止或重啟 shell。",
+      "disabled_or_visibility": "無明確停用條件",
+      "status": "static_review_only"
+    },
+    {
+      "page": "終端機",
+      "source": "Sources/MoMoNotch/Utilities/TerminalSession.swift",
+      "action": "停止終端機",
+      "safe_test_strategy": "僅在隔離測試 shell 執行，先確認無進行中的工作。",
+      "side_effects": "清除顯示、寫入剪貼簿、終止或重啟 shell。",
+      "disabled_or_visibility": "無明確停用條件",
+      "status": "static_review_only"
+    },
+    {
+      "page": "終端機",
+      "source": "Sources/MoMoNotch/Utilities/TerminalSession.swift",
+      "action": "重新啟動終端機",
+      "safe_test_strategy": "僅在隔離測試 shell 執行，先確認無進行中的工作。",
+      "side_effects": "清除顯示、寫入剪貼簿、終止或重啟 shell。",
+      "disabled_or_visibility": "無明確停用條件",
+      "status": "static_review_only"
+    }
+  ]
+}

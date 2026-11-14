@@ -1,0 +1,9 @@
+.build/
+.swiftpm/
+artifacts/
+.DS_Store
+*.xcuserstate
+
+# Generated native interaction fixtures
+docs/verification/click-delivery-*/Production*.swift
+docs/verification/click-delivery-*/native-events.log

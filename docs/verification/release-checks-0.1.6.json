@@ -1,0 +1,12 @@
+{
+  "native_cases": 48,
+  "native_passed": 48,
+  "native_clicked_before_logically_complete": 18,
+  "native_summary": "SUMMARY|failures=0|key=false|active=false|frontUnchanged=true",
+  "core_tests": 21,
+  "core_failures": 0,
+  "release": "0.1.6",
+  "architecture": "arm64",
+  "notarized": false,
+  "dmg_sha256": "1e5d6346423afd41a26fbd2e4407bf6f7159358428c65eedf69e8a5ece16c7fd"
+}

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0"><dict>
+    <key>CFBundleName</key><string>MoMo Notch</string>
+    <key>CFBundleDisplayName</key><string>MoMo Notch</string>
+    <key>CFBundleExecutable</key><string>MoMoNotch</string>
+    <key>CFBundleIdentifier</key><string>com.momo.notch</string>
+    <key>CFBundlePackageType</key><string>APPL</string>
+    <key>CFBundleShortVersionString</key><string>0.1.6</string>
+    <key>CFBundleVersion</key><string>7</string>
+    <key>CFBundleIconFile</key><string>AppIcon</string>
+    <key>LSMinimumSystemVersion</key><string>14.6</string>
+    <key>LSApplicationCategoryType</key><string>public.app-category.utilities</string>
+    <key>LSUIElement</key><true/>
+    <key>NSHighResolutionCapable</key><true/>
+    <key>NSAppleEventsUsageDescription</key><string>MoMo Notch 透過 Apple Music 與 Spotify 讀取目前歌曲並控制播放。</string>
+    <key>NSCameraUsageDescription</key><string>MoMo Notch 的鏡子可顯示相機預覽，只有按下啟動時才會開啟相機。</string>
+    <key>NSCalendarsFullAccessUsageDescription</key><string>MoMo Notch 讀取行事曆，在瀏海面板顯示近期行程與會議連結。</string>
+    <key>NSCalendarsUsageDescription</key><string>MoMo Notch 讀取行事曆以顯示近期行程。</string>
+    <key>NSHumanReadableCopyright</key><string>MoMo Notch. Independently implemented in Swift.</string>
+</dict></plist>

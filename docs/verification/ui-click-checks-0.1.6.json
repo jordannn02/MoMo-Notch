@@ -1,0 +1,838 @@
+{
+  "scope": "Observed successful checks, including repeated actions and synthetic service fixtures; not a count of unique buttons. Initial harness diagnostics are excluded.",
+  "checks": [
+    {
+      "page": "todos",
+      "action": "新增",
+      "context": "other_app",
+      "pass": true,
+      "detail": "Finder verified foreground; one 80ms physical mouse down/up; synthetic local data"
+    },
+    {
+      "page": "todos",
+      "action": "完成 MOMO final button",
+      "context": "other_app",
+      "pass": true,
+      "detail": "Finder verified foreground; one 80ms physical mouse down/up; synthetic local data"
+    },
+    {
+      "page": "todos",
+      "action": "取消完成 MOMO final button",
+      "context": "other_app",
+      "pass": true,
+      "detail": "Finder verified foreground; one 80ms physical mouse down/up; synthetic local data"
+    },
+    {
+      "page": "todos",
+      "action": "刪除 MOMO final button",
+      "context": "other_app",
+      "pass": true,
+      "detail": "Finder verified foreground; one 80ms physical mouse down/up; synthetic local data"
+    },
+    {
+      "page": "timer",
+      "action": "設定",
+      "context": "other_app",
+      "pass": true,
+      "detail": "Finder verified foreground; one 80ms physical mouse down/up; synthetic local data"
+    },
+    {
+      "page": "timer",
+      "action": "開始",
+      "context": "other_app",
+      "pass": true,
+      "detail": "Finder verified foreground; one 80ms physical mouse down/up; synthetic local data"
+    },
+    {
+      "page": "timer",
+      "action": "暫停",
+      "context": "other_app",
+      "pass": true,
+      "detail": "Finder verified foreground; one 80ms physical mouse down/up; synthetic local data"
+    },
+    {
+      "page": "timer",
+      "action": "重設",
+      "context": "other_app",
+      "pass": true,
+      "detail": "Finder verified foreground; one 80ms physical mouse down/up; synthetic local data"
+    },
+    {
+      "page": "timer",
+      "action": "碼表",
+      "context": "other_app",
+      "pass": true,
+      "detail": "Finder verified foreground; one 80ms physical mouse down/up; synthetic local data"
+    },
+    {
+      "page": "timer",
+      "action": "開始",
+      "context": "other_app",
+      "pass": true,
+      "detail": "Finder verified foreground; one 80ms physical mouse down/up; synthetic local data"
+    },
+    {
+      "page": "timer",
+      "action": "暫停",
+      "context": "other_app",
+      "pass": true,
+      "detail": "Finder verified foreground; one 80ms physical mouse down/up; synthetic local data"
+    },
+    {
+      "page": "timer",
+      "action": "重設",
+      "context": "other_app",
+      "pass": true,
+      "detail": "Finder verified foreground; one 80ms physical mouse down/up; synthetic local data"
+    },
+    {
+      "page": "timer",
+      "action": "番茄鐘",
+      "context": "other_app",
+      "pass": true,
+      "detail": "Finder verified foreground; one 80ms physical mouse down/up; synthetic local data"
+    },
+    {
+      "page": "timer",
+      "action": "開始",
+      "context": "other_app",
+      "pass": true,
+      "detail": "Finder verified foreground; one 80ms physical mouse down/up; synthetic local data"
+    },
+    {
+      "page": "timer",
+      "action": "暫停",
+      "context": "other_app",
+      "pass": true,
+      "detail": "Finder verified foreground; one 80ms physical mouse down/up; synthetic local data"
+    },
+    {
+      "page": "timer",
+      "action": "重設",
+      "context": "other_app",
+      "pass": true,
+      "detail": "Finder verified foreground; one 80ms physical mouse down/up; synthetic local data"
+    },
+    {
+      "page": "prompter",
+      "action": "Start",
+      "context": "other_app",
+      "pass": true,
+      "detail": "Finder verified foreground; one 80ms physical mouse down/up; synthetic local data"
+    },
+    {
+      "page": "prompter",
+      "action": "Cancel",
+      "context": "other_app",
+      "pass": true,
+      "detail": "Finder verified foreground; one 80ms physical mouse down/up; synthetic local data"
+    },
+    {
+      "page": "prompter",
+      "action": "Start",
+      "context": "other_app",
+      "pass": true,
+      "detail": "Finder verified foreground; one 80ms physical mouse down/up; synthetic local data"
+    },
+    {
+      "page": "prompter",
+      "action": "Pause",
+      "context": "other_app",
+      "pass": true,
+      "detail": "Finder verified foreground; one 80ms physical mouse down/up; synthetic local data"
+    },
+    {
+      "page": "prompter",
+      "action": "Resume",
+      "context": "other_app",
+      "pass": true,
+      "detail": "Finder verified foreground; one 80ms physical mouse down/up; synthetic local data"
+    },
+    {
+      "page": "prompter",
+      "action": "Go To End",
+      "context": "other_app",
+      "pass": true,
+      "detail": "Finder verified foreground; one 80ms physical mouse down/up; synthetic local data"
+    },
+    {
+      "page": "prompter",
+      "action": "提高速度",
+      "context": "other_app",
+      "pass": true,
+      "detail": "Finder verified foreground; one 80ms physical mouse down/up; synthetic local data"
+    },
+    {
+      "page": "prompter",
+      "action": "降低速度",
+      "context": "other_app",
+      "pass": true,
+      "detail": "Finder verified foreground; one 80ms physical mouse down/up; synthetic local data"
+    },
+    {
+      "page": "prompter",
+      "action": "放大字級",
+      "context": "other_app",
+      "pass": true,
+      "detail": "Finder verified foreground; one 80ms physical mouse down/up; synthetic local data"
+    },
+    {
+      "page": "prompter",
+      "action": "縮小字級",
+      "context": "other_app",
+      "pass": true,
+      "detail": "Finder verified foreground; one 80ms physical mouse down/up; synthetic local data"
+    },
+    {
+      "page": "prompter",
+      "action": "Unlock",
+      "context": "other_app",
+      "pass": true,
+      "detail": "Finder verified foreground; one 80ms physical mouse down/up; synthetic local data"
+    },
+    {
+      "page": "prompter",
+      "action": "Lock",
+      "context": "other_app",
+      "pass": true,
+      "detail": "Finder verified foreground; one 80ms physical mouse down/up; synthetic local data"
+    },
+    {
+      "page": "prompter",
+      "action": "Voice disabled",
+      "context": "state",
+      "pass": true,
+      "detail": "Unimplemented feature deliberately disabled"
+    },
+    {
+      "page": "terminal",
+      "action": "停止終端機",
+      "context": "other_app",
+      "pass": true,
+      "detail": "Finder verified foreground; one 80ms physical mouse down/up; synthetic local data"
+    },
+    {
+      "page": "terminal",
+      "action": "重新啟動終端機",
+      "context": "other_app",
+      "pass": true,
+      "detail": "Finder verified foreground; one 80ms physical mouse down/up; synthetic local data"
+    },
+    {
+      "page": "terminal",
+      "action": "停止終端機",
+      "context": "other_app",
+      "pass": true,
+      "detail": "Finder verified foreground; one 80ms physical mouse down/up; synthetic local data"
+    },
+    {
+      "page": "notes",
+      "action": "note edit persists",
+      "context": "state",
+      "pass": true,
+      "detail": "AX value set as test setup; isolated disk readback"
+    },
+    {
+      "page": "mirror",
+      "action": "啟動相機",
+      "context": "other_app",
+      "pass": true,
+      "detail": "Real camera start observed through control state only; no image captured"
+    },
+    {
+      "page": "mirror",
+      "action": "停止相機",
+      "context": "other_app",
+      "pass": true,
+      "detail": "Real camera stopped; no image captured"
+    },
+    {
+      "page": "calendar",
+      "action": "date selection + composer open",
+      "context": "other_app",
+      "pass": true,
+      "detail": "Preceding single clicks selected Nov 15 and opened composer"
+    },
+    {
+      "page": "calendar",
+      "action": "Today",
+      "context": "other_app",
+      "pass": true,
+      "detail": "One physical click after Finder foreground; synthetic EventKit fixture"
+    },
+    {
+      "page": "calendar",
+      "action": "Tomorrow",
+      "context": "other_app",
+      "pass": true,
+      "detail": "One physical click after Finder foreground; synthetic EventKit fixture"
+    },
+    {
+      "page": "calendar",
+      "action": "+1 Week",
+      "context": "other_app",
+      "pass": true,
+      "detail": "One physical click after Finder foreground; synthetic EventKit fixture"
+    },
+    {
+      "page": "calendar",
+      "action": "Duration menu → 60 min",
+      "context": "other_app_menu",
+      "pass": true,
+      "detail": "Menu opened from Finder foreground in preceding single click; one selection"
+    },
+    {
+      "page": "calendar",
+      "action": "Calendar menu",
+      "context": "other_app_menu",
+      "pass": true,
+      "detail": "Synthetic calendar menu opened and option selected"
+    },
+    {
+      "page": "calendar",
+      "action": "Add Event",
+      "context": "other_app",
+      "pass": true,
+      "detail": "DEBUG synthetic EventKit memory fixture; no real calendar write"
+    },
+    {
+      "page": "calendar",
+      "action": "New Event",
+      "context": "other_app",
+      "pass": true,
+      "detail": "Alternate composer entry button"
+    },
+    {
+      "page": "calendar",
+      "action": "Cancel",
+      "context": "other_app",
+      "pass": true,
+      "detail": "Draft dismissed"
+    },
+    {
+      "page": "calendar",
+      "action": "上個月 settled readback",
+      "context": "other_app_menu",
+      "pass": true,
+      "detail": "Same single click; original .3s AX readback was stale; later OCT observed without second click"
+    },
+    {
+      "page": "calendar",
+      "action": "下個月",
+      "context": "other_app_menu",
+      "pass": true,
+      "detail": "Single selection; readback after menu dismissal"
+    },
+    {
+      "page": "calendar",
+      "action": "下個月",
+      "context": "other_app_menu",
+      "pass": true,
+      "detail": "Single selection; readback after menu dismissal"
+    },
+    {
+      "page": "calendar",
+      "action": "這個月",
+      "context": "other_app_menu",
+      "pass": true,
+      "detail": "Single selection; readback after menu dismissal"
+    },
+    {
+      "page": "tray",
+      "action": "全選",
+      "context": "other_app",
+      "pass": true,
+      "detail": "Single physical click after verified Finder foreground"
+    },
+    {
+      "page": "tray",
+      "action": "取消全選",
+      "context": "other_app",
+      "pass": true,
+      "detail": "Single physical click after verified Finder foreground"
+    },
+    {
+      "page": "tray",
+      "action": "list view readback",
+      "context": "other_app",
+      "pass": true,
+      "detail": "Same prior single click; expected SF Symbol accessibility description was corrected to identifier"
+    },
+    {
+      "page": "tray",
+      "action": "tile view",
+      "context": "other_app",
+      "pass": true,
+      "detail": "One click toggles back"
+    },
+    {
+      "page": "tray",
+      "action": "開啟口袋",
+      "context": "other_app",
+      "pass": true,
+      "detail": "Own floating pocket appeared after single click"
+    },
+    {
+      "page": "tray",
+      "action": "加入檔案 picker",
+      "context": "other_app",
+      "pass": true,
+      "detail": "Single click opened native file picker; no file selected"
+    },
+    {
+      "page": "tray",
+      "action": "清空抽屜",
+      "context": "other_app",
+      "pass": true,
+      "detail": "Synthetic shelf cleared; fixture original preserved"
+    },
+    {
+      "page": "pocket",
+      "action": "加入抽屜 disk readback",
+      "context": "other_app",
+      "pass": true,
+      "detail": "Same single click actually added reference; main panel auto collapsed because pocket is a separate window, so earlier visible-counter assertion was invalid"
+    },
+    {
+      "page": "tray",
+      "action": "AirDrop 傳送 picker",
+      "context": "other_app",
+      "pass": true,
+      "detail": "Native AirDrop chooser opened; no recipient selected or transfer sent"
+    },
+    {
+      "page": "clipboard",
+      "action": "啟用剪貼簿紀錄",
+      "context": "other_app",
+      "pass": true,
+      "detail": "Isolated history and guarded fixture-only global clipboard"
+    },
+    {
+      "page": "clipboard",
+      "action": "card unpin",
+      "context": "other_app",
+      "pass": true,
+      "detail": "Single footer click; pinned badge/control changes"
+    },
+    {
+      "page": "clipboard",
+      "action": "pinned-only filter",
+      "context": "other_app",
+      "pass": true,
+      "detail": "All fixture cards are unpinned"
+    },
+    {
+      "page": "clipboard",
+      "action": "all-items filter",
+      "context": "other_app",
+      "pass": true,
+      "detail": "Cards return after one click"
+    },
+    {
+      "page": "clipboard",
+      "action": "card pin",
+      "context": "other_app",
+      "pass": true,
+      "detail": "Unique visible footer selected by frame; no click replay"
+    },
+    {
+      "page": "clipboard",
+      "action": "remove card",
+      "context": "other_app",
+      "pass": true,
+      "detail": "Card disappears after one footer click"
+    },
+    {
+      "page": "clipboard",
+      "action": "暫停紀錄",
+      "context": "other_app_menu",
+      "pass": true,
+      "detail": "Menu opened from other app, then single selection"
+    },
+    {
+      "page": "clipboard",
+      "action": "copy card",
+      "context": "other_app",
+      "pass": true,
+      "detail": "Synthetic own text copied; original pasteboard held in memory for restoration"
+    },
+    {
+      "page": "clipboard",
+      "action": "清除紀錄",
+      "context": "other_app_menu",
+      "pass": true,
+      "detail": "Synthetic history cleared"
+    },
+    {
+      "page": "notes",
+      "action": "匯出文字檔",
+      "context": "other_app",
+      "pass": true,
+      "detail": "Native save panel opened; cancelled without writing user directories"
+    },
+    {
+      "page": "downloads",
+      "action": "下載",
+      "context": "other_app",
+      "pass": true,
+      "detail": "Localhost fixture saved under isolated Foundation home"
+    },
+    {
+      "page": "downloads",
+      "action": "取消下載",
+      "context": "other_app",
+      "pass": true,
+      "detail": "Slow localhost fixture cancelled after single click"
+    },
+    {
+      "page": "downloads",
+      "action": "圖片轉檔",
+      "context": "other_app",
+      "pass": true,
+      "detail": "Segment switched with one click"
+    },
+    {
+      "page": "downloads",
+      "action": "選擇圖片⋯",
+      "context": "other_app",
+      "pass": true,
+      "detail": "Native picker opened once; choose generated fixture PNG only"
+    },
+    {
+      "page": "downloads",
+      "action": "PNG settled output",
+      "context": "other_app",
+      "pass": true,
+      "detail": "PNG output exists after stable-page one-click retest; first post-modal test was not verified"
+    },
+    {
+      "page": "downloads",
+      "action": "開始轉檔 JPEG",
+      "context": "other_app",
+      "pass": true,
+      "detail": "One click after menu settled; synthetic file output readback"
+    },
+    {
+      "page": "downloads",
+      "action": "開始轉檔 PDF",
+      "context": "other_app",
+      "pass": true,
+      "detail": "One click after menu settled; synthetic file output readback"
+    },
+    {
+      "page": "downloads",
+      "action": "dismiss error",
+      "context": "other_app",
+      "pass": true,
+      "detail": "One error close click"
+    },
+    {
+      "page": "nook",
+      "action": "complete widget task",
+      "context": "other_app",
+      "pass": true,
+      "detail": "Visible fixture task disappears after one click"
+    },
+    {
+      "page": "nook",
+      "action": "Add a task",
+      "context": "other_app",
+      "pass": true,
+      "detail": "Inline entry opens after one click"
+    },
+    {
+      "page": "nook",
+      "action": "新增待辦事項",
+      "context": "other_app",
+      "pass": true,
+      "detail": "Isolated todos file contains submitted entry"
+    },
+    {
+      "page": "nook",
+      "action": "pause widget timer",
+      "context": "other_app",
+      "pass": true,
+      "detail": "Same-view state sequence, one pause click"
+    },
+    {
+      "page": "navigation",
+      "action": "返回",
+      "context": "other_app",
+      "pass": true,
+      "detail": "Back returned to prior Nook workspace"
+    },
+    {
+      "page": "navigation",
+      "action": "切換工具 menu",
+      "context": "other_app_menu",
+      "pass": true,
+      "detail": "Menu opened with one click; timer selected once"
+    },
+    {
+      "page": "navigation",
+      "action": "dock nook",
+      "context": "other_app",
+      "pass": true,
+      "detail": "One physical dock click after Finder verified foreground; destination content observed"
+    },
+    {
+      "page": "navigation",
+      "action": "dock tray",
+      "context": "other_app",
+      "pass": true,
+      "detail": "One physical dock click after Finder verified foreground; destination content observed"
+    },
+    {
+      "page": "navigation",
+      "action": "dock clipboard",
+      "context": "other_app",
+      "pass": true,
+      "detail": "One physical dock click after Finder verified foreground; destination content observed"
+    },
+    {
+      "page": "navigation",
+      "action": "dock music",
+      "context": "other_app",
+      "pass": true,
+      "detail": "One physical dock click after Finder verified foreground; destination content observed"
+    },
+    {
+      "page": "navigation",
+      "action": "dock calendar",
+      "context": "other_app",
+      "pass": true,
+      "detail": "One physical dock click after Finder verified foreground; destination content observed"
+    },
+    {
+      "page": "navigation",
+      "action": "dock notes",
+      "context": "other_app",
+      "pass": true,
+      "detail": "One physical dock click after Finder verified foreground; destination content observed"
+    },
+    {
+      "page": "navigation",
+      "action": "dock todos",
+      "context": "other_app",
+      "pass": true,
+      "detail": "One physical dock click after Finder verified foreground; destination content observed"
+    },
+    {
+      "page": "navigation",
+      "action": "dock timer",
+      "context": "other_app",
+      "pass": true,
+      "detail": "One physical dock click after Finder verified foreground; destination content observed"
+    },
+    {
+      "page": "navigation",
+      "action": "dock mirror",
+      "context": "other_app",
+      "pass": true,
+      "detail": "One physical dock click after Finder verified foreground; destination content observed"
+    },
+    {
+      "page": "navigation",
+      "action": "dock prompter",
+      "context": "other_app",
+      "pass": true,
+      "detail": "One physical dock click after Finder verified foreground; destination content observed"
+    },
+    {
+      "page": "navigation",
+      "action": "dock shortcuts",
+      "context": "other_app",
+      "pass": true,
+      "detail": "One physical dock click after Finder verified foreground; destination content observed"
+    },
+    {
+      "page": "navigation",
+      "action": "dock terminal",
+      "context": "other_app",
+      "pass": true,
+      "detail": "One physical dock click after Finder verified foreground; destination content observed"
+    },
+    {
+      "page": "navigation",
+      "action": "dock downloads",
+      "context": "other_app",
+      "pass": true,
+      "detail": "One physical dock click after Finder verified foreground; destination content observed"
+    },
+    {
+      "page": "navigation",
+      "action": "dock agents",
+      "context": "other_app",
+      "pass": true,
+      "detail": "One physical dock click after Finder verified foreground; destination content observed"
+    },
+    {
+      "page": "nook",
+      "action": "上一首",
+      "context": "other_app",
+      "pass": true,
+      "detail": "one 80ms physical down/up; Finder foreground verified"
+    },
+    {
+      "page": "nook",
+      "action": "下一首",
+      "context": "other_app",
+      "pass": true,
+      "detail": "one 80ms physical down/up; Finder foreground verified"
+    },
+    {
+      "page": "nook",
+      "action": "playback",
+      "context": "other_app",
+      "pass": true,
+      "detail": "one 80ms physical down/up; Finder foreground verified"
+    },
+    {
+      "page": "music",
+      "action": "上一首",
+      "context": "other_app",
+      "pass": true,
+      "detail": "one 80ms physical down/up; Finder foreground verified"
+    },
+    {
+      "page": "music",
+      "action": "下一首",
+      "context": "other_app",
+      "pass": true,
+      "detail": "one 80ms physical down/up; Finder foreground verified"
+    },
+    {
+      "page": "music",
+      "action": "playback",
+      "context": "other_app",
+      "pass": true,
+      "detail": "one 80ms physical down/up; Finder foreground verified"
+    },
+    {
+      "page": "nook",
+      "action": "playback",
+      "context": "during_transition",
+      "pass": true,
+      "detail": "one 80ms physical down/up; dispatch at 0.283s after nav; stable target reference"
+    },
+    {
+      "page": "music",
+      "action": "上一首",
+      "context": "during_transition",
+      "pass": true,
+      "detail": "one 80ms physical down/up; dispatch at 0.405s after nav; music x+10 from captured moving presentation"
+    },
+    {
+      "page": "timer",
+      "action": "timer-start",
+      "context": "other_app",
+      "pass": true,
+      "detail": "single click; observed AX postcondition; animation status requires video verification"
+    },
+    {
+      "page": "timer",
+      "action": "timer-pause",
+      "context": "other_app",
+      "pass": true,
+      "detail": "single click; observed AX postcondition; animation status requires video verification"
+    },
+    {
+      "page": "nook",
+      "action": "widget-focus",
+      "context": "other_app",
+      "pass": true,
+      "detail": "single click; observed AX postcondition; animation status requires video verification"
+    },
+    {
+      "page": "nook",
+      "action": "widget-break",
+      "context": "other_app",
+      "pass": true,
+      "detail": "single click; observed AX postcondition; animation status requires video verification"
+    },
+    {
+      "page": "nook",
+      "action": "widget-start",
+      "context": "other_app",
+      "pass": true,
+      "detail": "single click; observed AX postcondition; animation status requires video verification"
+    },
+    {
+      "page": "nook",
+      "action": "widget-resume",
+      "context": "other_app",
+      "pass": true,
+      "detail": "single click; observed AX postcondition; animation status requires video verification"
+    },
+    {
+      "page": "nook",
+      "action": "widget-cancel",
+      "context": "other_app",
+      "pass": true,
+      "detail": "single click; observed AX postcondition; animation status requires video verification"
+    },
+    {
+      "page": "nook",
+      "action": "widget-sound",
+      "context": "other_app",
+      "pass": true,
+      "detail": "single click; observed AX postcondition; animation status requires video verification"
+    },
+    {
+      "page": "nook",
+      "action": "widget-stopwatch",
+      "context": "other_app",
+      "pass": true,
+      "detail": "single click; observed AX postcondition; animation status requires video verification"
+    },
+    {
+      "page": "prompter",
+      "action": "prompter-start",
+      "context": "other_app",
+      "pass": true,
+      "detail": "single click; observed AX postcondition; animation status requires video verification"
+    },
+    {
+      "page": "prompter",
+      "action": "prompter-edit",
+      "context": "other_app",
+      "pass": true,
+      "detail": "single click; observed AX postcondition; animation status requires video verification"
+    },
+    {
+      "page": "prompter",
+      "action": "prompter-done",
+      "context": "other_app",
+      "pass": true,
+      "detail": "single click; observed AX postcondition; animation status requires video verification"
+    },
+    {
+      "page": "agents",
+      "action": "agents-usage",
+      "context": "other_app",
+      "pass": true,
+      "detail": "single click; observed AX postcondition; animation status requires video verification"
+    },
+    {
+      "page": "agents",
+      "action": "agents-progress",
+      "context": "other_app",
+      "pass": true,
+      "detail": "single click; observed AX postcondition; animation status requires video verification"
+    },
+    {
+      "page": "shortcuts",
+      "action": "shortcuts-refresh",
+      "context": "other_app",
+      "pass": true,
+      "detail": "single click; observed AX postcondition; animation status requires video verification"
+    },
+    {
+      "page": "shortcuts",
+      "action": "shortcuts-run",
+      "context": "other_app",
+      "pass": true,
+      "detail": "single click; observed AX postcondition; animation status requires video verification"
+    }
+  ]
+}
