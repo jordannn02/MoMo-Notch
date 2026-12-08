@@ -49,6 +49,19 @@ scripts/build-app.sh release
 
 如需使用自己的簽章身分，可先設定 `MOMO_NOTCH_SIGNING_IDENTITY`。使用適當的 Developer ID 簽章不會自動完成 Apple 公證。
 
+### 正式發布流程
+
+發布者需備妥有效的 Developer ID Application 憑證，並透過 `xcrun notarytool store-credentials` 將公證登入資訊存入本機 Keychain。密碼與私鑰不要放入程式庫。
+
+```sh
+export MOMO_NOTCH_SIGNING_IDENTITY='Developer ID Application: YOUR NAME (TEAM_ID)'
+export MOMO_NOTCH_NOTARY_PROFILE='your-keychain-profile'
+scripts/build-app.sh release
+scripts/notarize-release.sh "$HOME/Library/Caches/MoMoNotch/Build/MoMo Notch.app"
+```
+
+公證腳本會簽署 App、送交 Apple 公證並附加票證，再製作與簽署 DMG，完成 DMG 公證及 Gatekeeper 檢查。全部通過後才會把 DMG 與 SHA-256 校驗檔放入 `artifacts/`；可用 `MOMO_NOTCH_RELEASE_DIR` 指定輸出位置。兩次公證的 JSON 回覆也會保留在輸出目錄。一般 CI 建置不會取得發布憑證，也不代表已完成公證。
+
 ## 操作與資料
 
 - 再次開啟 App 可叫出主面板。`Control + Option + Space` 由 App 註冊處理；快捷鍵是否生效受應用程式事件焦點及系統快捷鍵衝突影響。
@@ -75,12 +88,10 @@ scripts/build-app.sh release
 
 寬度與高度依目前螢幕的 AppKit 避讓區取得，不再強制把窄型動態島拉寬。窄型動態島螢幕的 MoMo 外框保持頂部定位，收合高度依相機避讓區取得，黑色膠囊寬度依相機避讓區取得，至少 180 點寬的互動範圍另外保留相機左右兩側的點擊空間；展開時由同一膠囊長成面板，不另設下方把手。內容頂部保留至少 56 點，讓系統的麥克風等狀態指示與工具內容分開。傳統寬瀏海保留貼頂形狀，左右各增加 24 點近乎透明的點擊區，不拉寬黑色外觀；沒有瀏海的外接螢幕也使用 72 × 6 點把手。AppKit 不提供原生狀態區的即時展開尺寸，此處依螢幕安全區留白。Nook 小工具在窄螢幕放不下時可水平捲動。
 
-剪貼簿卡片、膠囊篩選與黑色圓角面板參考 Droppy 官網公開畫面獨立製作。安裝版 Droppy 的主介面受啟用畫面限制，Ghidra 完整分析逾時，因此不宣稱還原其內部程式或逐像素一致。
-
 傳統寬瀏海沿用 0.1.6 的幾何基準。本版涵蓋 190 × 32、185 × 38 點尺寸的版面測試，並以隔離的 DEBUG 模擬寬瀏海檢查操作；本輪未取得寬瀏海實機重測，不等同所有機型已完成實機驗證。
 
 測試項目與目前進度見 [測試說明](docs/testing.md)。
 
 ## 授權與來源
 
-本專案自行撰寫的部分採用 [MIT License](LICENSE)。SwiftTerm 1.99.3 採用 MIT 授權，第三方套件授權文字位於 `Resources/Licenses/`。本專案為獨立實作，部分設計與參數曾參考其他程式的執行結果及二進位分析。本專案未包含該程式的安裝檔、執行檔、素材或反編譯輸出。
+本專案自行撰寫的部分採用 [MIT License](LICENSE)。SwiftTerm 1.99.3 採用 MIT 授權，第三方套件授權文字位於 `Resources/Licenses/`。
