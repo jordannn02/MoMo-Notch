@@ -8,7 +8,7 @@ MoMo Notch 是以 SwiftUI 和 AppKit 製作的 macOS 瀏海工具，提供音樂
 
 0.1.15 保留傳統寬瀏海的貼頂外觀，也支援窄型動態島。收合時可點擊相機兩側展開，首次安裝預設不因滑鼠移入而展開。首頁整合 File Tray 與剪貼簿，待辦事項有獨立工具列入口。文字、連結與圖片歷程支援搜尋、釘選、圖片縮圖、再次複製及保留期限設定。
 
-下載已打包的 Apple Silicon App：[最新版本](https://github.com/jordannn02/MoMo-Notch/releases/latest)。
+下載已打包的 Apple Silicon App：[最新版本](https://github.com/jordannn02/MoMo-Notch/releases/latest)。0.1.15 的官方下載檔已於 2026-12-08 更新為 Developer ID 正式簽署版本；App 與 DMG 均通過 Apple 公證、附加公證票證，並通過 Gatekeeper 驗證。
 
 ## 畫面預覽
 
@@ -38,14 +38,14 @@ MoMo Notch 是以 SwiftUI 和 AppKit 製作的 macOS 瀏海工具，提供音樂
 - 建置需要 Xcode 27 或以上（Swift 6.4 或以上）的開發工具與網路連線，以下載 Swift 套件。
 - 目前以 Apple Silicon 為主要測試平台。
 
-## 建置與安裝
+## 自行建置與安裝
 
 ```sh
 swift test
 scripts/build-app.sh release
 ```
 
-建置後的 App 位於 `~/Library/Caches/MoMoNotch/Build/MoMo Notch.app`。可設定 `MOMO_NOTCH_BUILD_DIR` 指定輸出目錄。將 App 複製到「應用程式」後開啟。預設使用 ad hoc 簽章，沒有 Apple 公證；macOS 可能要求先在「系統設定 → 隱私權與安全性」允許開啟。
+建置後的 App 位於 `~/Library/Caches/MoMoNotch/Build/MoMo Notch.app`。可設定 `MOMO_NOTCH_BUILD_DIR` 指定輸出目錄。將 App 複製到「應用程式」後開啟。自行執行上述建置指令預設使用 ad hoc 簽章，不含 Apple 公證；macOS 可能要求先在「系統設定 → 隱私權與安全性」允許開啟。
 
 如需使用自己的簽章身分，可先設定 `MOMO_NOTCH_SIGNING_IDENTITY`。使用適當的 Developer ID 簽章不會自動完成 Apple 公證。
 
