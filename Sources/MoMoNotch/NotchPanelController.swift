@@ -214,6 +214,11 @@ final class NotchPanelController: NSObject {
     endAnimationPreview(restore: true)
     guard let display = displayAtPointer(), display.panel.isVisible else { return }
     display.state.manuallyOpened = true
+    #if DEBUG
+    if AppPreferences.isUIFixture && ProcessInfo.processInfo.environment["MOMO_NOTCH_UI_PINNED"] == "1" {
+      display.state.pinned = true
+    }
+    #endif
     display.state.open(workspace)
     display.panel.makeKeyAndOrderFront(nil)
     NSApp.activate(ignoringOtherApps: true)
@@ -321,16 +326,15 @@ final class NotchPanelController: NSObject {
         .compactMap { $0 }
     }
     for screen in selected {
-      let width: CGFloat
-      if let left = screen.auxiliaryTopLeftArea, let right = screen.auxiliaryTopRightArea {
-        width = max(100, screen.frame.width - left.width - right.width)
-      } else {
-        width = 190
+      var geometry = NotchGeometry(
+        screen: screen.frame, topSafeInset: screen.safeAreaInsets.top,
+        auxiliaryTopLeft: screen.auxiliaryTopLeftArea, auxiliaryTopRight: screen.auxiliaryTopRightArea)
+      #if DEBUG
+      if AppPreferences.isUIFixture,
+         ProcessInfo.processInfo.environment["MOMO_NOTCH_UI_WIDE_NOTCH"] == "1" {
+        geometry = NotchGeometry(screen: screen.frame, physicalWidth: 185, physicalHeight: 38)
       }
-      let geometry = NotchGeometry(
-        screen: screen.frame, physicalWidth: width,
-        physicalHeight: max(30, screen.safeAreaInsets.top),
-        hasPhysicalNotch: screen.safeAreaInsets.top > 0)
+      #endif
       let state = PanelState(geometry: geometry)
       let panel = NotchPanel(
         contentRect: geometry.hostFrame(),
@@ -402,7 +406,8 @@ final class NotchPanelController: NSObject {
   }
   private func closeOutsideClick(at point: NSPoint) {
     endAnimationPreview(restore: true)
-    for display in displays where display.state.expanded && !isInside(display, point: point) {
+    for display in displays where display.state.expanded && display.panel.attachedSheet == nil
+      && !isInside(display, point: point) {
       display.state.close()
     }
     schedulePointerUpdate()
@@ -422,7 +427,7 @@ final class NotchPanelController: NSObject {
     for display in displays {
       let state = display.state
       let key = ObjectIdentifier(state)
-      guard display.panel.isVisible else {
+      guard display.panel.isVisible, display.panel.attachedSheet == nil else {
         closeTasks.removeValue(forKey: key)?.cancel()
         continue
       }
@@ -439,7 +444,8 @@ final class NotchPanelController: NSObject {
         let task = DispatchWorkItem { [weak self, weak state, weak panel = display.panel] in
           guard let self, let state, let panel else { return }
           self.closeTasks.removeValue(forKey: key)
-          guard panel.isVisible, state.expanded, !state.pinned, !state.manuallyOpened,
+          guard panel.isVisible, panel.attachedSheet == nil,
+            state.expanded, !state.pinned, !state.manuallyOpened,
             !self.protectsKeyboardInput(panel),
             NSEvent.pressedMouseButtons == 0,
             !self.isInside(

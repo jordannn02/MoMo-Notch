@@ -8,11 +8,11 @@ public enum OriginalLayoutPolicy {
   }
   public static func nookSize(
     screenWidth: CGFloat, notchWidth: CGFloat, notchHeight: CGFloat,
-    hasNotch: Bool, media: Bool, pulse: Bool, timer: Bool, todos: Bool
+    hasNotch: Bool, media: Bool, pulse: Bool, timer: Bool, todos: Bool, tray: Bool = false, clipboard: Bool = false
   ) -> CGSize {
     let widgets: CGFloat =
-      (media ? 250 : 0) + (pulse ? 200 : 0) + (timer ? 300 : 0) + (todos ? 250 : 0)
-    let contentWidth = max(widgets, notchWidth + 176)
+      (media ? 250 : 0) + (pulse ? 200 : 0) + (timer ? 300 : 0) + (todos ? 250 : 0) + (tray ? 300 : 0) + (clipboard ? 250 : 0)
+    let contentWidth = max(widgets, (hasNotch ? notchWidth : 0) + 176)
     return CGSize(
       width: min(max(0, screenWidth), contentWidth + 24),
       height: topBarHeight(physicalHeight: notchHeight, hasNotch: hasNotch) + 138)
@@ -35,7 +35,7 @@ public enum OriginalLayoutPolicy {
     case .emptyTray: content = CGSize(width: 500, height: 100)
     }
     return CGSize(
-      width: min(max(0, screenWidth), max(content.width, notchWidth + 176) + 24),
+      width: min(max(0, screenWidth), max(content.width, (hasNotch ? notchWidth : 0) + 176) + 24),
       height: topBarHeight(physicalHeight: notchHeight, hasNotch: hasNotch) + content.height + 13)
   }
   /// MoMo's user-sized workspaces must fit the original fixed host, including the dock

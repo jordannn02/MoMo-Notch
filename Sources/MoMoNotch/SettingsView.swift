@@ -70,7 +70,7 @@ private enum SettingsPage: String, CaseIterable, Identifiable {
     case .nook: return "選擇首頁顯示的小工具，快速查看常用資訊。"
     case .music: return "連接 Apple Music 或 Spotify，查看歌曲並控制播放。"
     case .tray: return "把檔案放進抽屜，方便稍後開啟、拖放或分享。"
-    case .clipboard: return "將最近複製的文字保存在這台 Mac，隨時取用。"
+    case .clipboard: return "保留複製過的文字、連結與圖片，並設定自動清除期限。"
     case .prompter: return "開啟稿件與提詞工具，並管理螢幕分享時的顯示。"
     case .calendar: return "在工作區查看每月行程與會議連結。"
     case .agents: return "查看這台 Mac 上的 Codex 工作進度與用量。"
@@ -200,6 +200,9 @@ struct SettingsView: View {
     .preferredColorScheme(.dark)
     .font(.system(size: 13))
     .onAppear { login.refresh(); permissions.refresh() }
+    .onReceive(NotificationCenter.default.publisher(for: .clipboardSettingsRequested)) { _ in
+      navigate(.clipboard)
+    }
     .onReceive(NotificationCenter.default.publisher(for: NSApplication.didBecomeActiveNotification)) { _ in
       login.refresh()
     }
@@ -428,7 +431,11 @@ struct SettingsView: View {
         rowDivider
         settingsRow("系統狀態") { Toggle("系統狀態", isOn: $settings.showPulse).labelsHidden().toggleStyle(.switch) }
         rowDivider
+        settingsRow("File Tray") { Toggle("File Tray", isOn: $settings.showTray).labelsHidden().toggleStyle(.switch) }
+        rowDivider
         settingsRow("計時器") { Toggle("計時器", isOn: $settings.showTimer).labelsHidden().toggleStyle(.switch) }
+        rowDivider
+        settingsRow("剪貼簿") { Toggle("剪貼簿", isOn: $settings.showClipboard).labelsHidden().toggleStyle(.switch) }
         rowDivider
         settingsRow("待辦事項") { Toggle("待辦事項", isOn: $settings.showTodos).labelsHidden().toggleStyle(.switch) }
       }
@@ -437,11 +444,14 @@ struct SettingsView: View {
   }
   private var clipboardContent: some View {
     VStack(spacing: 24) {
-      settingsGroup("剪貼簿記錄", footer: "記錄保存在這台 Mac。停止記錄不會清除已儲存的文字。") {
-        settingsRow("記錄最近複製的文字") {
-          Toggle("記錄最近複製的文字", isOn: Binding(get: { clipboard.isEnabled }, set: { $0 ? clipboard.start() : clipboard.stop() }))
+      settingsGroup("剪貼簿記錄", footer: "文字、連結與圖片保存在這台 Mac。暫停記錄後仍能查看歷程，到期項目仍會自動清除。") {
+        settingsRow("記錄最近複製的內容") {
+          Toggle("記錄最近複製的內容", isOn: Binding(get: { clipboard.isEnabled }, set: { $0 ? clipboard.start() : clipboard.stop() }))
             .labelsHidden().toggleStyle(.switch)
         }
+      }
+      settingsGroup("歷程保留", footer: "從最後一次收錄起計算。釘選項目不受保留期限影響；全部歷程仍受 100 筆、文字 10 MiB、圖片 40 MiB 的容量限制。關閉 App 時，到期項目會在下次啟動或開啟歷程時清除。") {
+        settingsRow("保留時間") { ClipboardRetentionPicker().frame(width: 190) }
       }
       workspaceGroup(.clipboard)
     }

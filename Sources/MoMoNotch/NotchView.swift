@@ -16,9 +16,26 @@ private struct ActivationClickThrough: ViewModifier {
 struct NotchSilhouette: Shape {
   var notchWidth: CGFloat = 190
   var notchHeight: CGFloat = 32
+  var floatingIsland = false
+  var horizontalVisualInset: CGFloat = 0
+  var interactionOnly = false
+  var animatableData: CGFloat {
+    get { horizontalVisualInset }
+    set { horizontalVisualInset = newValue }
+  }
   @Environment(\.displayScale) private var displayScale
 
   func path(in rect: CGRect) -> Path {
+    if interactionOnly { return Path(rect) }
+    if floatingIsland {
+      // A single top-anchored surface grows from the camera capsule.
+      let inset = min(7, notchHeight * 0.2)
+      let sideInset = min(max(0, horizontalVisualInset), rect.width / 2)
+      let body = CGRect(x: rect.minX + sideInset, y: rect.minY + inset,
+                        width: max(0, rect.width - sideInset * 2), height: max(0, rect.height - inset))
+      return RoundedRectangle(cornerRadius: min(26, body.height / 2), style: .continuous)
+        .path(in: body)
+    }
     let shoulder = CGFloat(
       NotchCurves.shoulder(
         width: rect.width, height: rect.height,
@@ -138,7 +155,14 @@ struct NotchView: View {
   }
   private var silhouette: NotchSilhouette {
     NotchSilhouette(
-      notchWidth: state.geometry.physicalWidth, notchHeight: state.geometry.physicalHeight)
+      notchWidth: state.geometry.collapsedSize.width, notchHeight: state.geometry.collapsedSize.height,
+      floatingIsland: state.geometry.usesFloatingNotchLayout,
+      horizontalVisualInset: state.expanded ? 0 : state.geometry.collapsedVisualInset)
+  }
+  private var interactionShape: NotchSilhouette {
+    var shape = silhouette
+    shape.interactionOnly = !state.expanded
+    return shape
   }
   private func contentAnimation(_ spring: OriginalAnimationPolicy.Spring, delay: Double = 0)
     -> Animation
@@ -177,7 +201,7 @@ struct NotchView: View {
           .frame(width: expandedSize.width, height: expandedSize.height, alignment: .top)
           .transition(contentTransition)
         } else {
-          collapsed
+          Color.clear
         }
       }
       .frame(width: shellSize.width, height: shellSize.height, alignment: .top)
@@ -196,7 +220,7 @@ struct NotchView: View {
             radius: state.expanded ? 20 : 0, x: 0, y: state.expanded ? 8 : 0)))
         }
       }
-      .contentShape(silhouette)
+      .contentShape(interactionShape)
       .overlay {
         if targeted || settings.glass {
           silhouette.stroke(.white.opacity(targeted ? 0.5 : 0.075), lineWidth: 1)
@@ -206,27 +230,10 @@ struct NotchView: View {
       .onChange(of: targeted) { _, value in
         if value {
           state.dropTarget = true
-          state.open(.tray)
-        }
-      }
-      .contextMenu {
-        Button(state.pinned ? "取消固定" : "固定展開") { state.pinned.toggle() }
-        Button("收合") {
-          state.pinned = false
-          state.close()
-        }
-        Button("加入檔案⋯") { shelf.pickFiles() }
-        Menu("更多工具") {
-          ForEach([Workspace.notes, .todos, .timer, .mirror, .shortcuts, .downloads]) { workspace in
-            Button {
-              state.open(workspace)
-            } label: {
-              Label(workspace.title, systemImage: workspace.icon)
-            }
+          if !(state.expanded && state.workspace == .nook && settings.showTray) {
+            state.open(.tray)
           }
         }
-        Divider()
-        Button("設定⋯") { AppDelegate.shared?.openSettings() }
       }
       if state.expanded {
         Color.clear.frame(
@@ -237,10 +244,36 @@ struct NotchView: View {
     }
     .foregroundStyle(.white).preferredColorScheme(.dark)
     .defaultAppStorage(AppPreferences.standard)
-    .modifier(ActivationClickThrough())
     .accessibilityElement(children: .contain)
     .accessibilityLabel("MoMo Notch \(state.expanded ? state.workspace.title:"已收合")")
     .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
+    .overlay(alignment: .top) {
+      if !state.expanded {
+        collapsed.frame(width: state.geometry.collapsedHitSize.width,
+                        height: state.geometry.collapsedHitSize.height)
+      }
+    }
+    .modifier(ActivationClickThrough())
+    .contextMenu {
+      Button(state.pinned ? "取消固定" : "固定展開") { state.pinned.toggle() }
+      Button("收合") {
+        state.pinned = false
+        state.close()
+      }
+      Button("剪貼簿歷程") { state.open(.clipboard) }
+      Button("加入檔案⋯") { shelf.pickFiles() }
+      Menu("更多工具") {
+        ForEach([Workspace.notes, .todos, .timer, .mirror, .shortcuts, .downloads]) { workspace in
+          Button {
+            state.open(workspace)
+          } label: {
+            Label(workspace.title, systemImage: workspace.icon)
+          }
+        }
+      }
+      Divider()
+      Button("設定⋯") { AppDelegate.shared?.openSettings() }
+    }
     .onExitCommand {
       if state.workspace != .nook && state.canGoBack {
         state.goBack()
@@ -279,10 +312,16 @@ struct NotchView: View {
           .padding(.trailing, state.workspace == .tray ? 160 : 0)
           .accessibilityLabel("切換工具").accessibilityIdentifier("workspace.switcher")
       } else {
-        Color.clear
+        Button { state.selectWorkspace(.clipboard) } label: {
+          Image(systemName: "clipboard")
+            .font(.system(size: 12, weight: .medium)).frame(width: 28, height: 28)
+            .background(.blue.opacity(0.2), in: Circle())
+        }.buttonStyle(.plain).help("剪貼簿歷程")
+          .accessibilityLabel("剪貼簿歷程").accessibilityIdentifier("clipboard.open")
+        Spacer(minLength: state.geometry.physicalWidth)
       }
     }.frame(height: OriginalLayoutPolicy.topBarHeight(
-      physicalHeight: state.geometry.physicalHeight,
+      physicalHeight: state.geometry.contentTopInset,
       hasNotch: state.geometry.hasPhysicalNotch))
   }
   private var collapsed: some View {
@@ -290,12 +329,15 @@ struct NotchView: View {
       state.manuallyOpened = true
       state.open()
     } label: {
-      Color.clear.frame(maxWidth: .infinity, maxHeight: .infinity).contentShape(Rectangle())
+      // A fully transparent native window region does not receive physical mouse events.
+      Color.black.opacity(0.01).frame(maxWidth: .infinity, maxHeight: .infinity)
+        .contentShape(Rectangle())
     }.buttonStyle(.plain).accessibilityLabel("展開 MoMo Notch")
   }
   @ViewBuilder private var workspaceContent: some View {
     switch state.workspace {
-    case .nook: DashboardView()
+    case .nook: DashboardView(openTray: { state.selectWorkspace(.tray) },
+      openClipboard: { state.selectWorkspace(.clipboard) })
     case .tray: TrayWorkspaceView()
     case .clipboard: ClipboardWorkspaceView()
     case .music: MediaWorkspaceView()
@@ -345,7 +387,9 @@ struct NotchView: View {
         if let url {
           Task { @MainActor in
             shelf.add([url])
-            state.open(.tray)
+            if !(state.expanded && state.workspace == .nook && settings.showTray) {
+              state.open(.tray)
+            }
           }
         }
       }

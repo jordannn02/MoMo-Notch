@@ -7,7 +7,7 @@ enum Workspace: String, CaseIterable, Identifiable {
   case nook, tray, clipboard, music, calendar, notes, todos, timer, mirror, prompter, shortcuts,
     terminal, downloads, agents
   var id: String { rawValue }
-  static let defaultDock: [Workspace] = [.nook, .music, .calendar, .tray, .agents]
+  static let defaultDock: [Workspace] = [.nook, .clipboard, .music, .calendar, .tray, .todos, .agents]
   var title: String {
     switch self {
     case .nook: return "Nook"
@@ -66,7 +66,9 @@ final class NotchSettings: ObservableObject {
   @Published var hideInFullscreen: Bool { didSet { save() } }
   @Published var showMedia: Bool { didSet { save() } }
   @Published var showPulse: Bool { didSet { save() } }
+  @Published var showTray: Bool { didSet { save() } }
   @Published var showTimer: Bool { didSet { save() } }
+  @Published var showClipboard: Bool { didSet { save() } }
   @Published var showTodos: Bool { didSet { save() } }
   @Published var showDockLabels: Bool { didSet { save() } }
   @Published var screenSharingPrivate: Bool { didSet { save() } }
@@ -104,10 +106,10 @@ final class NotchSettings: ObservableObject {
       defaults.set(true, forKey: "compactLayoutV2")
     }
     defaults.register(defaults: [
-      "hoverOpen": true, "animationSpeed": 0, "allDisplays": false, "glass": false, "width": 680.0,
+      "hoverOpen": false, "animationSpeed": 0, "allDisplays": false, "glass": false, "width": 680.0,
       "height": 390.0,
       "closeDelay": 0.65, "haptics": true, "hideInFullscreen": false, "showMedia": true,
-      "showPulse": true, "showTimer": true, "showTodos": true, "showDockLabels": true,
+      "showPulse": true, "showTray": true, "showTimer": false, "showClipboard": true, "showTodos": false, "showDockLabels": true,
       "screenSharingPrivate": true,
     ])
     hoverOpen = defaults.bool(forKey: "hoverOpen")
@@ -121,7 +123,9 @@ final class NotchSettings: ObservableObject {
     hideInFullscreen = defaults.bool(forKey: "hideInFullscreen")
     showMedia = defaults.bool(forKey: "showMedia")
     showPulse = defaults.bool(forKey: "showPulse")
+    showTray = defaults.bool(forKey: "showTray")
     showTimer = defaults.bool(forKey: "showTimer")
+    showClipboard = defaults.bool(forKey: "showClipboard")
     showTodos = defaults.bool(forKey: "showTodos")
     showDockLabels = defaults.bool(forKey: "showDockLabels")
     screenSharingPrivate = defaults.bool(forKey: "screenSharingPrivate")
@@ -135,7 +139,7 @@ final class NotchSettings: ObservableObject {
       "glass": glass, "width": width,
       "height": height, "closeDelay": closeDelay, "haptics": haptics,
       "hideInFullscreen": hideInFullscreen, "showMedia": showMedia, "showPulse": showPulse,
-      "showTimer": showTimer, "showTodos": showTodos, "showDockLabels": showDockLabels,
+      "showTray": showTray, "showTimer": showTimer, "showClipboard": showClipboard, "showTodos": showTodos, "showDockLabels": showDockLabels,
       "screenSharingPrivate": screenSharingPrivate,
       "visibleWorkspaces": visibleWorkspaces.map(\.rawValue),
     ]
@@ -263,11 +267,20 @@ final class PanelState: ObservableObject {
   var expandedSize: CGSize {
     let settings = NotchSettings.shared
     if workspace == .nook {
-      return OriginalLayoutPolicy.nookSize(
+      let requested = OriginalLayoutPolicy.nookSize(
         screenWidth: geometry.screen.width,
-        notchWidth: geometry.physicalWidth, notchHeight: geometry.physicalHeight,
+        notchWidth: geometry.physicalWidth, notchHeight: geometry.contentTopInset,
         hasNotch: geometry.hasPhysicalNotch, media: settings.showMedia, pulse: settings.showPulse,
-        timer: settings.showTimer, todos: settings.showTodos)
+        timer: settings.showTimer, todos: settings.showTodos, tray: settings.showTray, clipboard: settings.showClipboard)
+      return OriginalLayoutPolicy.fitExpandedShell(
+        requested, in: geometry.hostFrame().size, collapsedSize: geometry.collapsedSize,
+        openingDamping: OriginalAnimationPolicy.shell(opening: true, glass: settings.glass).damping)
+    }
+    if workspace == .clipboard {
+      return OriginalLayoutPolicy.fitExpandedShell(
+        CGSize(width: min(760, geometry.screen.width - 32), height: 340 + OriginalLayoutPolicy.topBarHeight(physicalHeight: geometry.contentTopInset, hasNotch: geometry.hasPhysicalNotch)),
+        in: geometry.hostFrame().size, collapsedSize: geometry.collapsedSize,
+        openingDamping: OriginalAnimationPolicy.shell(opening: true, glass: settings.glass).damping)
     }
     let reference: OriginalLayoutPolicy.ReferenceWorkspace?
     switch workspace {
@@ -280,7 +293,7 @@ final class PanelState: ObservableObject {
     }
     let requested = reference.map {
       OriginalLayoutPolicy.workspaceSize($0, screenWidth: geometry.screen.width,
-        notchWidth: geometry.physicalWidth, notchHeight: geometry.physicalHeight,
+        notchWidth: geometry.physicalWidth, notchHeight: geometry.contentTopInset,
         hasNotch: geometry.hasPhysicalNotch)
     } ?? geometry.frame(expanded: true, width: settings.width, height: settings.height).size
     return OriginalLayoutPolicy.fitExpandedShell(
@@ -305,10 +318,10 @@ final class PanelState: ObservableObject {
   var hitRegions: [CGRect] {
     if !expanded && !isClosing {
       return [
-        OriginalLayoutPolicy.shellFrame(screen: geometry.screen, size: geometry.collapsedSize)
+        OriginalLayoutPolicy.shellFrame(screen: geometry.layoutScreen, size: geometry.collapsedHitSize)
       ]
     }
-    let shell = OriginalLayoutPolicy.shellFrame(screen: geometry.screen, size: expandedSize)
+    let shell = OriginalLayoutPolicy.shellFrame(screen: geometry.layoutScreen, size: expandedSize)
     return [
       shell,
       OriginalLayoutPolicy.dockFrame(

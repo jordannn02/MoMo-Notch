@@ -26,7 +26,7 @@ struct UtilityWorkspaceView: View {
       }
     }
     .padding(16).frame(maxWidth: .infinity, maxHeight: .infinity)
-    .background(Color.black).foregroundStyle(.white)
+    .background(tool == .todos ? Color.clear : Color.black).foregroundStyle(.white)
     .tint(accent)
   }
 }
@@ -289,42 +289,88 @@ private struct NotesWorkspace: View {
 private struct TodoWorkspace: View {
   @ObservedObject var store = UtilityStore.shared
   @State private var entry = ""
+  @State private var needsTitle = false
+  @FocusState private var entryFocused: Bool
   var body: some View {
-    VStack(alignment: .leading, spacing: 8) {
-      HStack {
-        TextField("新增待辦事項", text: $entry).textFieldStyle(.roundedBorder).onSubmit(add)
-        Button("新增", action: add).buttonStyle(.borderedProminent)
+    VStack(alignment: .leading, spacing: 16) {
+      HStack(alignment: .center) {
+        VStack(alignment: .leading, spacing: 4) {
+          Text("待辦事項").font(.system(size: 22, weight: .semibold))
+          Text("\(store.todos.filter { !$0.done }.count) 項待完成 · \(store.todos.filter { $0.done }.count) 項已完成")
+            .font(.system(size: 11)).foregroundStyle(.secondary)
+        }
+        Spacer()
+        Image(systemName: "checklist").font(.system(size: 24, weight: .light))
+          .foregroundStyle(accent.opacity(0.8))
       }
-      ScrollView {
-        LazyVStack(spacing: 4) {
-          ForEach(store.todos) { item in
-            HStack {
-              Button {
-                store.toggleTodo(item.id)
-              } label: {
-                Image(systemName: item.done ? "checkmark.circle.fill" : "circle")
-                  .frame(width: 22, height: 22).contentShape(Rectangle())
-              }.buttonStyle(.plain).foregroundStyle(accent)
-                .accessibilityLabel(item.done ? "取消完成 \(item.title)" : "完成 \(item.title)")
-              Text(item.title).strikethrough(item.done).foregroundStyle(
-                item.done ? .secondary : .primary)
-              Spacer()
-              Button {
-                store.deleteTodo(item.id)
-              } label: {
-                Image(systemName: "trash").frame(width: 22, height: 22).contentShape(Rectangle())
-              }.buttonStyle(.plain).help("刪除").accessibilityLabel("刪除 \(item.title)")
-            }.padding(7).background(
-              Color.white.opacity(0.04), in: RoundedRectangle(cornerRadius: 6))
+      HStack(spacing: 10) {
+        Image(systemName: "plus").foregroundStyle(.secondary)
+        TextField("接下來要做什麼？", text: $entry).textFieldStyle(.plain)
+          .font(.system(size: 13)).focused($entryFocused).onSubmit(add)
+          .accessibilityLabel("待辦內容").accessibilityIdentifier("todos.entry")
+        Button(action: add) {
+          Text("新增").font(.system(size: 12, weight: .semibold))
+            .padding(.horizontal, 14).frame(height: 30)
+            .background(accent.opacity(0.18), in: Capsule())
+            .foregroundStyle(accent).contentShape(Capsule())
+        }.buttonStyle(.plain).accessibilityIdentifier("todos.add")
+      }.padding(10)
+        .background(.white.opacity(0.065), in: RoundedRectangle(cornerRadius: 14))
+        .overlay(RoundedRectangle(cornerRadius: 14).strokeBorder(
+          entryFocused ? accent.opacity(0.5) : .white.opacity(0.12), lineWidth: 1))
+      if needsTitle {
+        Label("請先輸入待辦內容，再按新增或 Enter。", systemImage: "info.circle")
+          .font(.caption).foregroundStyle(.orange)
+      }
+      if store.todos.isEmpty {
+        VStack(spacing: 10) {
+          Image(systemName: "checkmark.circle").font(.system(size: 34, weight: .ultraLight))
+            .foregroundStyle(accent.opacity(0.65))
+          Text("從一件小事開始").font(.system(size: 15, weight: .medium))
+          Text("在上方輸入內容，按 Enter 即可加入。")
+            .font(.system(size: 11)).foregroundStyle(.secondary)
+        }.frame(maxWidth: .infinity, maxHeight: .infinity)
+      } else {
+        ScrollView {
+          LazyVStack(spacing: 6) {
+            ForEach(store.todos) { item in
+              HStack(spacing: 10) {
+                Button { store.toggleTodo(item.id) } label: {
+                  Image(systemName: item.done ? "checkmark.circle.fill" : "circle")
+                    .font(.system(size: 18, weight: .light))
+                    .frame(width: 28, height: 30).contentShape(Rectangle())
+                }.buttonStyle(.plain).foregroundStyle(item.done ? accent : .white.opacity(0.5))
+                  .accessibilityLabel(item.done ? "取消完成 \(item.title)" : "完成 \(item.title)")
+                Text(item.title).font(.system(size: 13)).strikethrough(item.done)
+                  .foregroundStyle(item.done ? .secondary : .primary)
+                  .frame(maxWidth: .infinity, alignment: .leading)
+                Button { store.deleteTodo(item.id) } label: {
+                  Image(systemName: "trash").font(.system(size: 12))
+                    .foregroundStyle(.secondary).frame(width: 28, height: 30).contentShape(Rectangle())
+                }.buttonStyle(.plain).help("刪除").accessibilityLabel("刪除 \(item.title)")
+              }.padding(.horizontal, 10).padding(.vertical, 6)
+                .background(.white.opacity(item.done ? 0.025 : 0.055), in: RoundedRectangle(cornerRadius: 12))
+                .overlay(RoundedRectangle(cornerRadius: 12).strokeBorder(.white.opacity(0.06), lineWidth: 1))
+            }
           }
         }
       }
-      if store.todos.isEmpty { Text("目前沒有待辦事項。").font(.caption).foregroundStyle(.secondary) }
+    }
+    .onChange(of: entry) { _, value in
+      if !value.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty { needsTitle = false }
     }
   }
   func add() {
-    store.addTodo(entry)
+    let title = entry.trimmingCharacters(in: .whitespacesAndNewlines)
+    guard !title.isEmpty else {
+      needsTitle = true
+      entryFocused = true
+      return
+    }
+    store.addTodo(title)
     entry = ""
+    needsTitle = false
+    entryFocused = true
   }
 }
 

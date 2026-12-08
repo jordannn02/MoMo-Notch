@@ -2,6 +2,10 @@ import AppKit
 import NotchCore
 import SwiftUI
 
+extension Notification.Name {
+  static let clipboardSettingsRequested = Notification.Name("MoMoNotch.clipboardSettingsRequested")
+}
+
 @MainActor
 final class AppDelegate: NSObject, NSApplicationDelegate {
   static weak var shared: AppDelegate?
@@ -67,6 +71,12 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     controller.show(workspace)
   }
   func showWorkspace(_ workspace: Workspace) { controller?.show(workspace) }
+  func openClipboardSettings() {
+    openSettings()
+    DispatchQueue.main.async {
+      NotificationCenter.default.post(name: .clipboardSettingsRequested, object: nil)
+    }
+  }
   func previewNotchAnimation() { controller?.previewAnimation() }
   @objc func openSettings() {
     if settingsWindow == nil {

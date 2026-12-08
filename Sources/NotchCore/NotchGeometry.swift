@@ -12,19 +12,66 @@ public struct NotchGeometry: Equatable, Sendable {
     hasPhysicalNotch: Bool = true
   ) {
     self.screen = screen
-    self.physicalWidth = max(80, physicalWidth)
-    self.physicalHeight = max(24, physicalHeight)
     self.hasPhysicalNotch = hasPhysicalNotch
+    self.physicalWidth = hasPhysicalNotch ? Self.notchDimension(physicalWidth, fallback: 190) : 0
+    self.physicalHeight = hasPhysicalNotch ? Self.notchDimension(physicalHeight, fallback: 32) : 0
+  }
+
+  public init(
+    screen: CGRect, topSafeInset: CGFloat, auxiliaryTopLeft: CGRect?, auxiliaryTopRight: CGRect?
+  ) {
+    let hasNotch = topSafeInset.isFinite && topSafeInset > 0
+    let width: CGFloat
+    if let left = auxiliaryTopLeft, !left.isEmpty, let right = auxiliaryTopRight, !right.isEmpty {
+      let gap = right.minX - left.maxX
+      width = gap > 0 && gap <= screen.width ? gap : 190
+    } else {
+      width = 190
+    }
+    self.init(
+      screen: screen, physicalWidth: width, physicalHeight: topSafeInset, hasPhysicalNotch: hasNotch)
+  }
+
+  private static func notchDimension(_ value: CGFloat, fallback: CGFloat) -> CGFloat {
+    value.isFinite && value > 0 ? value : fallback
   }
 
   public func hostFrame(scale: CGFloat = 1) -> CGRect {
-    let height = 496 * max(0, scale)
-    return CGRect(x: screen.minX, y: screen.maxY - height + 1, width: screen.width, height: height)
+    let height = min(496 * max(0, scale), layoutScreen.height + 1)
+    return OriginalLayoutPolicy.shellFrame(screen: layoutScreen, size: CGSize(width: screen.width, height: height))
   }
 
   public var collapsedSize: CGSize {
-    hasPhysicalNotch
+    if usesFloatingNotchLayout {
+      // The camera itself cannot receive a physical click. Give the same capsule
+      // transparent, clickable wings outside both the camera and native status pill.
+      return CGSize(width: max(180, physicalWidth + 96), height: physicalHeight)
+    }
+    return hasPhysicalNotch
       ? CGSize(width: physicalWidth, height: physicalHeight) : CGSize(width: 72, height: 6)
+  }
+
+  public var collapsedVisualInset: CGFloat {
+    usesFloatingNotchLayout ? max(0, (collapsedSize.width - physicalWidth) / 2) : 0
+  }
+
+  /// Keep the original wide-notch silhouette, but accept clicks beside the camera cutout.
+  public var collapsedHitSize: CGSize {
+    guard hasPhysicalNotch else { return collapsedSize }
+    return CGSize(width: max(collapsedSize.width, physicalWidth + 48), height: collapsedSize.height)
+  }
+
+  public var usesFloatingNotchLayout: Bool {
+    // AppKit provides the exclusion size. The narrow housing needs a different visual layout.
+    hasPhysicalNotch && physicalWidth <= 100 && physicalWidth <= 2 * physicalHeight
+  }
+
+  public var layoutScreen: CGRect { screen }
+
+  // The outer shell stays anchored to the camera. Only its content reserves
+  // additional room for the system microphone / sharing status capsule.
+  public var contentTopInset: CGFloat {
+    usesFloatingNotchLayout ? max(56, physicalHeight + 16) : physicalHeight
   }
 
   public static func == (lhs: Self, rhs: Self) -> Bool {
@@ -37,10 +84,11 @@ public struct NotchGeometry: Equatable, Sendable {
   public func frame(expanded: Bool, width: CGFloat = 760, height: CGFloat = 355) -> CGRect {
     let size =
       expanded
-      ? CGSize(width: min(max(width, 520), screen.width - 32), height: max(height, 220))
+      ? CGSize(width: min(max(width, 520), max(0, screen.width - 32)),
+                height: min(max(height, 220), layoutScreen.height))
       : collapsedSize
     return CGRect(
-      x: screen.midX - size.width / 2, y: screen.maxY - size.height, width: size.width,
+      x: screen.midX - size.width / 2, y: layoutScreen.maxY - size.height, width: size.width,
       height: size.height)
   }
   public func frame(progress: Double, width: CGFloat = 680, height: CGFloat = 390) -> CGRect {
@@ -50,7 +98,7 @@ public struct NotchGeometry: Equatable, Sendable {
       width: collapsedSize.width + (expanded.width - collapsedSize.width) * p,
       height: collapsedSize.height + (expanded.height - collapsedSize.height) * p)
     return CGRect(
-      x: screen.midX - size.width / 2, y: screen.maxY - size.height, width: size.width,
+      x: screen.midX - size.width / 2, y: layoutScreen.maxY - size.height, width: size.width,
       height: size.height)
   }
 }

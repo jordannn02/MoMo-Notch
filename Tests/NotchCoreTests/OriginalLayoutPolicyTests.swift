@@ -3,6 +3,16 @@ import XCTest
 @testable import NotchCore
 
 final class OriginalLayoutPolicyTests: XCTestCase {
+  func testClipboardReplacesTodosWithoutGrowingNook() {
+    let clipboard = OriginalLayoutPolicy.nookSize(
+      screenWidth: 1512, notchWidth: 59, notchHeight: 56,
+      hasNotch: true, media: true, pulse: true, timer: false, todos: false,
+      tray: true, clipboard: true)
+    let todos = OriginalLayoutPolicy.nookSize(
+      screenWidth: 1512, notchWidth: 59, notchHeight: 56,
+      hasNotch: true, media: true, pulse: true, timer: false, todos: true, tray: true)
+    XCTAssertEqual(clipboard, todos)
+  }
   func testDefaultNookSizeAndFallback() {
     let size = OriginalLayoutPolicy.nookSize(
       screenWidth: 1728, notchWidth: 190, notchHeight: 32,
@@ -11,6 +21,21 @@ final class OriginalLayoutPolicyTests: XCTestCase {
     XCTAssertEqual(size.height, 170)
     XCTAssertEqual(OriginalLayoutPolicy.topBarHeight(physicalHeight: 0, hasNotch: false), 32)
     XCTAssertEqual(OriginalLayoutPolicy.topBarHeight(physicalHeight: 38, hasNotch: true), 38)
+  }
+  func testTrayReplacesTimerWithoutChangingFootprint() {
+    let tray = OriginalLayoutPolicy.nookSize(
+      screenWidth: 1512, notchWidth: 59, notchHeight: 56,
+      hasNotch: true, media: true, pulse: true, timer: false, todos: true, tray: true)
+    let timer = OriginalLayoutPolicy.nookSize(
+      screenWidth: 1512, notchWidth: 59, notchHeight: 56,
+      hasNotch: true, media: true, pulse: true, timer: true, todos: true)
+    XCTAssertEqual(tray, timer)
+  }
+  func testExternalNookOmitsPhysicalNotchClearance() {
+    let size = OriginalLayoutPolicy.nookSize(
+      screenWidth: 1920, notchWidth: 190, notchHeight: 32,
+      hasNotch: false, media: false, pulse: false, timer: false, todos: false)
+    XCTAssertEqual(size, CGSize(width: 200, height: 170))
   }
   func testWidthsAndDockAreBoundedAndSeparate() {
     let size = OriginalLayoutPolicy.nookSize(

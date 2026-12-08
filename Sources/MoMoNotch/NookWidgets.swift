@@ -7,28 +7,50 @@ private enum NookWidgetStyle {
 }
 
 struct DashboardView: View {
+  var openTray: () -> Void
+  var openClipboard: () -> Void
   @EnvironmentObject var settings: NotchSettings
   var body: some View {
+    if settings.showMedia || settings.showPulse || settings.showTray || settings.showTimer || settings.showTodos || settings.showClipboard {
+      ViewThatFits(in: .horizontal) {
+        widgetRow
+        ScrollView(.horizontal) { widgetRow }
+      }
+    } else {
+      EmptyCard(icon: "square.grid.2x2", title: "選擇 Nook 小工具", detail: "在設定中加入音樂、系統狀態、File Tray 或待辦事項。")
+    }
+  }
+
+  private var widgetRow: some View {
     HStack(alignment: .center, spacing: 0) {
       if settings.showMedia {
         MediaCardView().padding(.horizontal, 12).frame(width: 250)
           .overlay(alignment: .trailing) {
-            if settings.showPulse || settings.showTimer || settings.showTodos { widgetDivider }
+            if settings.showPulse || settings.showTray || settings.showTimer || settings.showTodos || settings.showClipboard { widgetDivider }
           }
       }
       if settings.showPulse {
         PulseCardView().padding(.horizontal, 12).frame(width: 200)
           .overlay(alignment: .trailing) {
-            if settings.showTimer || settings.showTodos { widgetDivider }
+            if settings.showTray || settings.showTimer || settings.showTodos || settings.showClipboard { widgetDivider }
+          }
+      }
+      if settings.showTray {
+        FileTrayWidgetView(openTray: openTray).padding(.horizontal, 12).frame(width: 300)
+          .overlay(alignment: .trailing) {
+            if settings.showTimer || settings.showTodos || settings.showClipboard { widgetDivider }
           }
       }
       if settings.showTimer {
         TimerWidgetView().padding(.horizontal, 12).frame(width: 300)
-          .overlay(alignment: .trailing) { if settings.showTodos { widgetDivider } }
+          .overlay(alignment: .trailing) { if settings.showTodos || settings.showClipboard { widgetDivider } }
       }
-      if settings.showTodos { TodoWidgetView().padding(.horizontal, 12).frame(width: 250) }
-      if !settings.showMedia && !settings.showPulse && !settings.showTimer && !settings.showTodos {
-        EmptyCard(icon: "square.grid.2x2", title: "選擇 Nook 小工具", detail: "在設定中加入音樂、脈動、計時器或待辦事項。")
+      if settings.showTodos {
+        TodoWidgetView().padding(.horizontal, 12).frame(width: 250)
+          .overlay(alignment: .trailing) { if settings.showClipboard { widgetDivider } }
+      }
+      if settings.showClipboard {
+        ClipboardWidgetView(openClipboard: openClipboard).padding(.horizontal, 12).frame(width: 250)
       }
     }
     // Runtime baseline: a shared 125pt row with dividers inside the existing widget widths.

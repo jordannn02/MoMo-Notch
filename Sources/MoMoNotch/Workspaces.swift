@@ -175,120 +175,6 @@ struct TrayWorkspaceView: View {
   }
 }
 
-struct ClipboardWorkspaceView: View {
-  @ObservedObject private var clipboard = ClipboardService.shared
-  @State private var search = ""
-  @State private var pinnedOnly = false
-  @State private var copied: UUID?
-  @State private var hovered: UUID?
-  private var filtered: [ClipboardEntry] {
-    clipboard.items.filter {
-      (!pinnedOnly || $0.pinned) && (search.isEmpty || $0.text.localizedCaseInsensitiveContains(search))
-    }.sorted { a, b in a.pinned != b.pinned ? a.pinned : a.createdAt > b.createdAt }
-  }
-  var body: some View {
-    // ClipboardPanel 0x1000c2a00: toolbar above a horizontal card shelf; VStack spacing 11.
-    VStack(alignment: .leading, spacing: 11) {
-      HStack(spacing: 8) {
-        Label("Clipboard", systemImage: "clipboard").font(.system(size: 12, weight: .semibold))
-        Spacer(minLength: 4)
-        if clipboard.isEnabled {
-          Button {
-            pinnedOnly.toggle()
-          } label: {
-            Image(systemName: pinnedOnly ? "pin.fill" : "pin")
-              .frame(width: 22, height: 22).contentShape(Rectangle())
-          }.help(pinnedOnly ? "顯示全部" : "只顯示釘選")
-            .foregroundStyle(pinnedOnly ? .white : .white.opacity(0.5))
-          HStack(spacing: 5) {
-            Image(systemName: "magnifyingglass").foregroundStyle(.secondary)
-            TextField("搜尋", text: $search).textFieldStyle(.plain)
-          }.font(.system(size: 11)).padding(.horizontal, 8).padding(.vertical, 5)
-            .frame(width: 150).background(.white.opacity(0.07), in: Capsule())
-          Menu {
-            Button("暫停紀錄") { clipboard.stop() }
-            Button("清除紀錄") { clipboard.clear() }
-          } label: { Image(systemName: "ellipsis") }
-            .menuStyle(.borderlessButton).frame(width: 24).help("剪貼簿選項")
-        }
-      }.buttonStyle(.plain)
-      if !clipboard.isEnabled {
-        VStack(spacing: 12) {
-          EmptyCard(icon: "doc.on.clipboard", title: "保留複製過的文字",
-                    detail: "啟用後，文字紀錄會儲存在這台 Mac，可搜尋、釘選並再次複製。")
-          Button("啟用剪貼簿紀錄") { clipboard.start() }
-            .buttonStyle(.borderedProminent).controlSize(.small)
-        }.padding(.bottom, 10)
-      } else if filtered.isEmpty {
-        EmptyCard(icon: "clipboard", title: clipboard.items.isEmpty ? "還沒有紀錄" : "沒有符合的紀錄",
-                  detail: clipboard.items.isEmpty ? "複製文字後，內容會顯示在這裡。" : "試試其他搜尋文字，或切換釘選篩選。")
-      } else {
-        GeometryReader { geometry in
-          ScrollView(.horizontal) {
-            LazyHStack(spacing: 10) {
-              ForEach(filtered) { item in
-                clipboardCard(item, height: min(191, max(90, geometry.size.height - 12)))
-              }
-            }.padding(.vertical, 2)
-          }
-        }
-      }
-    }.animation(.spring(response: 0.22, dampingFraction: 1), value: pinnedOnly)
-      .animation(.spring(response: 0.22, dampingFraction: 1), value: clipboard.items.map(\.id))
-  }
-
-  private func clipboardCard(_ item: ClipboardEntry, height: CGFloat) -> some View {
-    VStack(alignment: .leading, spacing: 0) {
-      HStack(spacing: 6) {
-        Image(systemName: item.text.hasPrefix("http") ? "link" : "text.alignleft")
-        Text(item.text.hasPrefix("http") ? "Link" : "Text").fontWeight(.medium)
-        Spacer()
-        if item.pinned { Image(systemName: "pin.fill").font(.system(size: 9)) }
-        Text(item.createdAt, style: .time).font(.system(size: 9)).foregroundStyle(.secondary)
-      }.font(.system(size: 10)).padding(.horizontal, 12).frame(height: 30)
-        .background(.white.opacity(0.045))
-      Text(item.text).font(.system(size: 12)).lineSpacing(3)
-        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
-        .padding(12).clipped()
-      HStack(spacing: 8) {
-        Text(copied == item.id ? "已複製" : "點一下複製")
-          .font(.system(size: 9)).foregroundStyle(.secondary)
-        Spacer()
-        Button {
-          clipboard.togglePin(item.id)
-        } label: {
-          Image(systemName: item.pinned ? "pin.fill" : "pin")
-            .frame(width: 22, height: 22).contentShape(Rectangle())
-        }.help(item.pinned ? "取消釘選" : "釘選")
-        Button {
-          clipboard.remove(item.id)
-        } label: { Image(systemName: "xmark").frame(width: 22, height: 22).contentShape(Rectangle()) }.help("移除")
-      }.font(.system(size: 10)).buttonStyle(.plain).padding(.horizontal, 20).padding(.bottom, 10)
-    }.frame(width: 221, height: height).background(.white.opacity(0.055))
-      .clipShape(RoundedRectangle(cornerRadius: 22, style: .continuous))
-      .overlay(RoundedRectangle(cornerRadius: 22).strokeBorder(
-        .white.opacity(copied == item.id ? 0.5 : hovered == item.id ? 0.22 : 0.11), lineWidth: 1).allowsHitTesting(false))
-      .contentShape(RoundedRectangle(cornerRadius: 22))
-      .onTapGesture {
-        clipboard.copy(item)
-        copied = item.id
-      }
-      .onHover { hovered = $0 ? item.id : nil }
-      .task(id: copied) {
-        guard copied == item.id else { return }
-        try? await Task.sleep(for: .seconds(1.5))
-        guard !Task.isCancelled, copied == item.id else { return }
-        copied = nil
-      }
-      .contextMenu {
-        Button("複製") { clipboard.copy(item); copied = item.id }
-        Button(item.pinned ? "取消釘選" : "釘選") { clipboard.togglePin(item.id) }
-        Button("移除") { clipboard.remove(item.id) }
-      }
-      .accessibilityElement(children: .contain)
-      .accessibilityLabel(item.text)
-  }
-}
 
 struct CalendarWorkspaceView: View {
   @ObservedObject private var calendar = CalendarService.shared
@@ -611,7 +497,7 @@ struct PocketView: View {
 }
 
 // File icons load off the SwiftUI render path; late replies cannot replace a reused cell's icon.
-private struct WorkspaceFileIcon: View {
+struct WorkspaceFileIcon: View {
   let path: String
   @State private var image: NSImage?
   @State private var representedPath = ""
