@@ -15,9 +15,9 @@ final class WideNotchCompatibilityAuditTests: XCTestCase {
           XCTAssertEqual(geometry.contentTopInset,notchHeight)
           XCTAssertEqual(geometry.collapsedVisualInset,0)
           let hit = OriginalLayoutPolicy.shellFrame(screen: screen, size: geometry.collapsedHitSize)
-          XCTAssertEqual(hit.width, notchWidth + 48)
-          XCTAssertTrue(hit.contains(CGPoint(x: screen.midX - notchWidth / 2 - 12, y: screen.maxY - 12)))
-          XCTAssertTrue(hit.contains(CGPoint(x: screen.midX + notchWidth / 2 + 12, y: screen.maxY - 12)))
+          XCTAssertEqual(hit.width, notchWidth + 24)
+          XCTAssertTrue(hit.contains(CGPoint(x: screen.midX - notchWidth / 2 - 6, y: screen.maxY - 12)))
+          XCTAssertTrue(hit.contains(CGPoint(x: screen.midX + notchWidth / 2 + 6, y: screen.maxY - 12)))
           for p in [0.0,0.25,0.5,0.75,1.0] {
             XCTAssertEqual(geometry.frame(progress:p).midX,screen.midX)
             XCTAssertEqual(geometry.frame(progress:p).maxY,screen.maxY)

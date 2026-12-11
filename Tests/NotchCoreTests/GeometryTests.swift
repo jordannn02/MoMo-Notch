@@ -22,8 +22,8 @@ final class GeometryTests: XCTestCase {
     XCTAssertTrue(geometry.usesFloatingNotchLayout)
     XCTAssertEqual(geometry.physicalWidth, 59)
     XCTAssertEqual(geometry.physicalHeight, 40)
-    XCTAssertEqual(geometry.collapsedSize, CGSize(width: 180, height: 40))
-    XCTAssertEqual(geometry.frame(expanded: false), CGRect(x: 666, y: 953, width: 180, height: 40))
+    XCTAssertEqual(geometry.collapsedSize, CGSize(width: 83, height: 40))
+    XCTAssertEqual(geometry.frame(expanded: false), CGRect(x: 714.5, y: 953, width: 83, height: 40))
     XCTAssertEqual(geometry.layoutScreen, screen)
     XCTAssertEqual(geometry.contentTopInset, 56)
     for progress in [0.0, 0.25, 0.5, 0.75, 1.0] {
@@ -40,14 +40,26 @@ final class GeometryTests: XCTestCase {
     let geometry = NotchGeometry(screen: CGRect(x: 0, y: 0, width: 1512, height: 993),
                                  physicalWidth: 59, physicalHeight: 40)
     let frame = geometry.frame(expanded: false)
-    let leftWing = CGPoint(x: geometry.screen.midX - 75, y: geometry.screen.maxY - 22)
-    let rightWing = CGPoint(x: geometry.screen.midX + 75, y: geometry.screen.maxY - 22)
+    let leftWing = CGPoint(x: geometry.screen.midX - 35.5, y: geometry.screen.maxY - 22)
+    let rightWing = CGPoint(x: geometry.screen.midX + 35.5, y: geometry.screen.maxY - 22)
     XCTAssertEqual(geometry.collapsedSize.width - 2 * geometry.collapsedVisualInset, 59)
-    XCTAssertEqual(geometry.collapsedVisualInset, 60.5)
+    XCTAssertEqual(geometry.collapsedVisualInset, 12)
     XCTAssertTrue(frame.contains(leftWing))
     XCTAssertTrue(frame.contains(rightWing))
     XCTAssertGreaterThan(abs(leftWing.x - geometry.screen.midX), geometry.physicalWidth / 2)
     XCTAssertGreaterThan(abs(rightWing.x - geometry.screen.midX), geometry.physicalWidth / 2)
+  }
+  func testCollapsedHitRegionLeavesNearbyMenuItemsClickable() {
+    for width in [59.0, 185.0, 190.0] {
+      let screen = CGRect(x: -1512, y: 200, width: 1512, height: 993)
+      let geometry = NotchGeometry(screen: screen, physicalWidth: width, physicalHeight: 40)
+      let hit = OriginalLayoutPolicy.shellFrame(screen: screen, size: geometry.collapsedHitSize)
+      for side in [-1.0, 1.0] {
+        XCTAssertTrue(hit.contains(CGPoint(x: screen.midX + side * (width / 2 + 6), y: screen.maxY - 20)))
+        XCTAssertFalse(hit.contains(CGPoint(x: screen.midX + side * (width / 2 + 13), y: screen.maxY - 20)))
+        XCTAssertFalse(hit.contains(CGPoint(x: screen.midX + side * (width / 2 + 30), y: screen.maxY - 20)))
+      }
+    }
   }
   func testDisplayGeometryPreservesSafeInsetWhenOnlyWidthNeedsFallback() {
     let geometry = NotchGeometry(

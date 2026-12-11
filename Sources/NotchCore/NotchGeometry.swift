@@ -43,9 +43,8 @@ public struct NotchGeometry: Equatable, Sendable {
 
   public var collapsedSize: CGSize {
     if usesFloatingNotchLayout {
-      // The camera itself cannot receive a physical click. Give the same capsule
-      // transparent, clickable wings outside both the camera and native status pill.
-      return CGSize(width: max(180, physicalWidth + 96), height: physicalHeight)
+      // Keep a small click target beside the camera without covering nearby menu extras.
+      return CGSize(width: physicalWidth + 24, height: physicalHeight)
     }
     return hasPhysicalNotch
       ? CGSize(width: physicalWidth, height: physicalHeight) : CGSize(width: 72, height: 6)
@@ -58,7 +57,7 @@ public struct NotchGeometry: Equatable, Sendable {
   /// Keep the original wide-notch silhouette, but accept clicks beside the camera cutout.
   public var collapsedHitSize: CGSize {
     guard hasPhysicalNotch else { return collapsedSize }
-    return CGSize(width: max(collapsedSize.width, physicalWidth + 48), height: collapsedSize.height)
+    return CGSize(width: physicalWidth + 24, height: collapsedSize.height)
   }
 
   public var usesFloatingNotchLayout: Bool {
