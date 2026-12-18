@@ -7,6 +7,7 @@ import SwiftTerm
 
 final class NotchPanel: NSPanel {
   weak var navigationState: PanelState?
+  let dockPointer = DockPointer()
   static func handlesBackShortcut(_ event: NSEvent, expanded: Bool, canGoBack: Bool) -> Bool {
     let modifiers = event.modifierFlags.intersection([.command, .shift, .control, .option, .function])
     return event.type == .keyDown && modifiers == .command
@@ -24,6 +25,7 @@ final class NotchPanel: NSPanel {
   override var canBecomeKey: Bool { true }
   override var canBecomeMain: Bool { false }
   override func sendEvent(_ event: NSEvent) {
+    if dockPointer.handle(event, in: self) { return }
     // A nonactivating panel can be visible while another app owns keyboard focus.
     // Establish key focus before SwiftUI handles this same mouse-down, rather
     // than spending the user's first click only on the focus change.
@@ -74,9 +76,20 @@ struct PanelHitRegionTracker {
 }
 
 @MainActor
-private final class NotchHostingView: NSHostingView<AnyView> {
+final class NotchHostingView: NSHostingView<AnyView> {
   weak var state: PanelState?
   private var hitTracker = PanelHitRegionTracker()
+  // SwiftUI can reject a visible, moving button in the gap between its final
+  // position and the shell. Keep a weak per-window list of actual dock views.
+  let dockTargets = NSHashTable<NSView>.weakObjects()
+
+  func dockTarget(at windowPoint: NSPoint) -> NSView? {
+    guard state?.expanded == true else { return nil }
+    return dockTargets.allObjects.first { target in
+      target.window === window && !target.isHiddenOrHasHiddenAncestor
+        && target.bounds.contains(target.convert(windowPoint, from: nil))
+    }
+  }
   var interactiveRegions: [CGRect] {
     guard let state else { return [] }
     let settings = NotchSettings.shared
@@ -95,7 +108,9 @@ private final class NotchHostingView: NSHostingView<AnyView> {
   override func hitTest(_ point: NSPoint) -> NSView? {
     guard let window, state != nil else { return nil }
     let inView = convert(point, from: superview)
-    let screenPoint = window.convertPoint(toScreen: convert(inView, to: nil))
+    let windowPoint = convert(inView, to: nil)
+    if let target = dockTarget(at: windowPoint) { return target }
+    let screenPoint = window.convertPoint(toScreen: windowPoint)
     guard interactiveRegions.contains(where: { $0.contains(screenPoint) }) else { return nil }
     return super.hitTest(point)
   }
@@ -372,6 +387,7 @@ final class NotchPanelController: NSObject {
       }
       state.$expanded.dropFirst().sink { [weak state, weak panel] expanded in
         guard !expanded else { return }
+        panel?.dockPointer.reset()
         // @Published delivers before assignment. Recheck after the transition starts,
         // so an immediate reopen never loses keyboard focus to an old close.
         Task { @MainActor [weak state, weak panel] in
@@ -401,7 +417,9 @@ final class NotchPanelController: NSObject {
     DispatchQueue.main.asyncAfter(deadline: .now() + 1.0 / 60.0, execute: task)
   }
   private func isInside(_ display: DisplayPanel, point: NSPoint, padding: CGFloat = 0) -> Bool {
-    let regions = (display.panel.contentView as? NotchHostingView)?.interactiveRegions ?? display.state.hitRegions
+    let host = display.panel.contentView as? NotchHostingView
+    if host?.dockTarget(at: display.panel.convertPoint(fromScreen: point)) != nil { return true }
+    let regions = host?.interactiveRegions ?? display.state.hitRegions
     return regions.contains { $0.insetBy(dx: -padding, dy: -padding).contains(point) }
   }
   private func closeOutsideClick(at point: NSPoint) {
@@ -432,6 +450,9 @@ final class NotchPanelController: NSObject {
         continue
       }
       if animationPreview?.state === state { continue }
+      if state.expanded {
+        display.panel.dockPointer.updateHover(in: display.panel, at: display.panel.convertPoint(fromScreen: point))
+      }
       if isInside(display, point: point, padding: 6) {
         closeTasks.removeValue(forKey: key)?.cancel()
         if !state.expanded && state.hoverMayOpen && NotchSettings.shared.hoverOpen && !dragging {

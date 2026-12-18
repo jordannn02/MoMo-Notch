@@ -6,8 +6,8 @@ final class OriginalAnimationPolicyTests: XCTestCase {
   func testShellSprings() {
     XCTAssertEqual(OriginalAnimationPolicy.shell(opening: true, glass: false), .init(0.5, 0.625))
     XCTAssertEqual(OriginalAnimationPolicy.shell(opening: false, glass: false), .init(0.4, 1))
-    XCTAssertEqual(OriginalAnimationPolicy.shell(opening: true, glass: true), .init(0.48, 0.88))
-    XCTAssertEqual(OriginalAnimationPolicy.shell(opening: false, glass: true), .init(0.4, 0.95))
+    XCTAssertEqual(OriginalAnimationPolicy.shell(opening: true, glass: true), .init(0.45, 0.76))
+    XCTAssertEqual(OriginalAnimationPolicy.shell(opening: false, glass: true), .init(0.38, 0.91))
   }
   func testSpeedAndCloseGuard() {
     XCTAssertEqual(OriginalAnimationPolicy.speed(0), 1)

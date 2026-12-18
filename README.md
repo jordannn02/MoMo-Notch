@@ -6,9 +6,19 @@
 
 MoMo Notch 是以 SwiftUI 和 AppKit 製作的 macOS 瀏海工具，提供音樂、系統資訊、檔案抽屜、剪貼簿、計時器、行事曆、終端機及其他工具。
 
-0.1.16 修正收合點擊範圍過寬、擋住其他選單列 App 的問題，相機左右各保留 12 點點擊區。保留傳統寬瀏海的貼頂外觀，也支援窄型動態島。收合時可點擊相機兩側展開，首次安裝預設不因滑鼠移入而展開。首頁整合 File Tray 與剪貼簿，待辦事項有獨立工具列入口。文字、連結與圖片歷程支援搜尋、釘選、圖片縮圖、再次複製及保留期限設定。
+[下載 MoMo Notch 0.1.19（Apple Silicon）](https://github.com/jordannn02/MoMo-Notch/releases/download/v0.1.19/MoMo-Notch-0.1.19-arm64.dmg) · [版本說明與 SHA-256 校驗檔](https://github.com/jordannn02/MoMo-Notch/releases/tag/v0.1.19)
 
-下載已打包的 Apple Silicon App：[最新版本](https://github.com/jordannn02/MoMo-Notch/releases/latest)。0.1.16 的官方下載檔使用 Developer ID 正式簽署；App 與 DMG 均通過 Apple 公證、附加公證票證，並通過 Gatekeeper 驗證。
+適用於 macOS 14.6 以上。App 和 DMG 均以 Developer ID 簽署，已通過 Apple 公證與 Gatekeeper 驗證。開啟 DMG，把 MoMo Notch 拖進「應用程式」即可安裝。升級前請先結束舊版。
+
+## 0.1.19 更新內容
+
+滑鼠移到下方工具列時，圖示會提亮並浮現玻璃光圈。按下時按鈕會輕微縮小，放開後才切頁。這次修正了按鈕間隙、切頁動畫和手部輕微移動造成的漏點。收合時，相機左右的點擊範圍仍各為 12 點。
+
+![游標移到音樂按鈕時出現光圈，行事曆仍是目前頁面](docs/images/dock-hover.png)
+
+在「設定 → 外觀」選擇「玻璃」，即可看到動態島展開與收合時的回彈和光澤，以及切頁時滑動的選取底板。也可以沿用經典黑色外觀。
+
+MoMo Notch 支援傳統寬瀏海與窄型動態島。首次安裝預設點擊展開。首頁可直接使用 File Tray 與剪貼簿，待辦事項有獨立入口。文字、連結與圖片歷程支援搜尋、釘選、圖片縮圖、再次複製及保留期限設定。
 
 ## 畫面預覽
 

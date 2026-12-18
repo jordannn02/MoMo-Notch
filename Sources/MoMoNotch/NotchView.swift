@@ -19,28 +19,31 @@ struct NotchSilhouette: Shape {
   var floatingIsland = false
   var horizontalVisualInset: CGFloat = 0
   var interactionOnly = false
-  var animatableData: CGFloat {
-    get { horizontalVisualInset }
-    set { horizontalVisualInset = newValue }
+  var liquidProgress: CGFloat = 0
+  var animatableData: AnimatablePair<CGFloat, CGFloat> {
+    get { .init(horizontalVisualInset, liquidProgress) }
+    set { horizontalVisualInset = newValue.first; liquidProgress = newValue.second }
   }
   @Environment(\.displayScale) private var displayScale
 
   func path(in rect: CGRect) -> Path {
     if interactionOnly { return Path(rect) }
+    let phase = min(1, max(0, liquidProgress))
+    let flex = 4 * phase * (1 - phase)
     if floatingIsland {
       // A single top-anchored surface grows from the camera capsule.
       let inset = min(7, notchHeight * 0.2)
       let sideInset = min(max(0, horizontalVisualInset), rect.width / 2)
       let body = CGRect(x: rect.minX + sideInset, y: rect.minY + inset,
                         width: max(0, rect.width - sideInset * 2), height: max(0, rect.height - inset))
-      return RoundedRectangle(cornerRadius: min(26, body.height / 2), style: .continuous)
+      return RoundedRectangle(cornerRadius: min(26 + 24 * flex, body.height / 2), style: .continuous)
         .path(in: body)
     }
     let shoulder = CGFloat(
       NotchCurves.shoulder(
         width: rect.width, height: rect.height,
         notchWidth: notchWidth, notchHeight: notchHeight))
-    let radius = CGFloat(NotchCurves.radius(height: rect.height, notchHeight: notchHeight))
+    let radius = CGFloat(NotchCurves.radius(height: rect.height, notchHeight: notchHeight)) + 15 * flex
     var path = UnevenRoundedRectangle(
       topLeadingRadius: 0, bottomLeadingRadius: radius,
       bottomTrailingRadius: radius, topTrailingRadius: 0, style: .continuous
@@ -157,7 +160,8 @@ struct NotchView: View {
     NotchSilhouette(
       notchWidth: state.geometry.collapsedSize.width, notchHeight: state.geometry.collapsedSize.height,
       floatingIsland: state.geometry.usesFloatingNotchLayout,
-      horizontalVisualInset: state.expanded ? 0 : state.geometry.collapsedVisualInset)
+      horizontalVisualInset: state.expanded ? 0 : state.geometry.collapsedVisualInset,
+      liquidProgress: settings.glass && state.expanded && !reduceMotion ? 1 : 0)
   }
   private var interactionShape: NotchSilhouette {
     var shape = silhouette
@@ -207,7 +211,14 @@ struct NotchView: View {
       .frame(width: shellSize.width, height: shellSize.height, alignment: .top)
       .background {
         if settings.glass {
-          silhouette.fill(.ultraThinMaterial).overlay(silhouette.fill(.black.opacity(0.65)))
+          NotchLens(shape: silhouette)
+            .overlay {
+              if !reduceMotion {
+                NotchCaustic(progress: state.expanded ? 1 : 0)
+              }
+            }
+            .opacity(state.expanded ? 1 : 0)
+            .background(silhouette.fill(.black.opacity(state.expanded ? 0 : 1)))
         }
       }
       .background(silhouette.fill(.black.opacity(0.001)))
@@ -222,8 +233,8 @@ struct NotchView: View {
       }
       .contentShape(interactionShape)
       .overlay {
-        if targeted || settings.glass {
-          silhouette.stroke(.white.opacity(targeted ? 0.5 : 0.075), lineWidth: 1)
+        if targeted {
+          silhouette.stroke(.white.opacity(0.5), lineWidth: 1).allowsHitTesting(false)
         }
       }
       .onDrop(of: [UTType.fileURL.identifier], isTargeted: $targeted, perform: acceptDrop)
@@ -239,7 +250,8 @@ struct NotchView: View {
         Color.clear.frame(
           width: state.dockSize.width,
           height: 10)
-        navigation.transition(.opacity)
+        navigation.transition(settings.glass && !reduceMotion
+          ? .scale(scale: 0.82, anchor: .top).combined(with: .opacity) : .opacity)
       }
     }
     .foregroundStyle(.white).preferredColorScheme(.dark)
@@ -351,7 +363,7 @@ struct NotchView: View {
     }
   }
   private var navigation: some View {
-    HStack(spacing: 3) {
+    HStack(spacing: 0) {
       ForEach(settings.visibleWorkspaces) {
         workspace in
         if workspace == .tray {
@@ -364,13 +376,18 @@ struct NotchView: View {
         }
       }
     }
-    .padding(.horizontal, 2).padding(.vertical, 2)
     .frame(
       width: state.dockSize.width,
       height: state.dockSize.height
     )
-    .background(Capsule(style: .continuous).fill(.black))
-    .overlay(Capsule(style: .continuous).stroke(.white.opacity(0.1), lineWidth: 1))
+    .background {
+      if settings.glass {
+        NotchLens(shape: Capsule())
+      } else {
+        Capsule().fill(.black).overlay(Capsule().stroke(.white.opacity(0.1), lineWidth: 1))
+      }
+    }
+    .clipShape(Capsule())
     .shadow(color: .black.opacity(0.35), radius: 6, x: 0, y: 2)
   }
   private func acceptDrop(_ providers: [NSItemProvider]) -> Bool {
@@ -414,6 +431,10 @@ private struct TrayDockItem: View {
 }
 
 private struct DockWorkspaceButton: View {
+  @Environment(\.accessibilityReduceMotion) private var reduceMotion
+  @EnvironmentObject private var settings: NotchSettings
+  @State private var mousePressed = false
+  @State private var hovered = false
   let workspace: Workspace
   let selected: Bool
   let labels: Bool
@@ -442,16 +463,44 @@ private struct DockWorkspaceButton: View {
         }
       }
       .frame(width: selected && labels ? 94 : 28, height: 28)
-      .foregroundStyle(.white.opacity(selected ? 1 : 0.62))
+      .foregroundStyle(.white.opacity(selected || hovered ? 1 : 0.68))
+      .scaleEffect(hovered && !selected && !reduceMotion ? 1.12 : 1)
+      .background {
+        Capsule()
+          .fill(LinearGradient(colors: [.white.opacity(0.26), .cyan.opacity(0.14)],
+                               startPoint: .topLeading, endPoint: .bottomTrailing))
+          .overlay(Capsule().strokeBorder(.white.opacity(0.38), lineWidth: 0.8))
+          .opacity(hovered ? (selected ? 0.48 : 1) : 0)
+          .allowsHitTesting(false)
+      }
+      .animation(reduceMotion ? nil : .easeOut(duration: 0.11), value: hovered)
       .background {
         if selected {
-          Capsule().fill(.white.opacity(glass ? 0.22 : 0.13))
-            .matchedGeometryEffect(id: "dockSelection", in: selection, properties: .frame, anchor: .center)
+          if glass {
+            if reduceMotion {
+              DockLens()
+            } else {
+              DockLens()
+                .transition(.modifier(active: LensStretch(amount: 1), identity: LensStretch(amount: 0)))
+                .matchedGeometryEffect(id: "dockSelection", in: selection)
+            }
+          } else {
+            Capsule().fill(.white.opacity(0.13)).matchedGeometryEffect(id: "dockSelection", in: selection)
+          }
         }
       }
+      // Include half each gap in the label, keeping the original visual centers.
+      .padding(.leading, settings.visibleWorkspaces.first == workspace ? 2 : 1.5)
+      .padding(.trailing, settings.visibleWorkspaces.last == workspace ? 2 : 1.5)
+      .padding(.vertical, 2)
       .contentShape(Rectangle())
     }
-    .buttonStyle(.plain).help(workspace.title)
+    .buttonStyle(DockPress(glass: glass, mousePressed: mousePressed)).help(workspace.title)
+    .overlay {
+      DockMouseTarget(pressed: $mousePressed, hovered: $hovered, action: action)
+        .accessibilityHidden(true)
+    }
+    .accessibilityAddTraits(selected ? .isSelected : [])
     .accessibilityLabel(fileCount.map { "\(workspace.title)，\($0) 個檔案" } ?? workspace.title)
     .accessibilityIdentifier("workspace.\(workspace.rawValue)")
   }

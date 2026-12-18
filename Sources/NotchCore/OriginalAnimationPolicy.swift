@@ -19,7 +19,7 @@ public enum OriginalAnimationPolicy {
     }
   }
   public static func shell(opening: Bool, glass: Bool) -> Spring {
-    if glass { return opening ? Spring(0.48, 0.88) : Spring(0.4, 0.95) }
+    if glass { return opening ? Spring(0.45, 0.76) : Spring(0.38, 0.91) }
     return opening ? Spring(0.5, 0.625) : Spring(0.4, 1)
   }
   public struct GlassReveal: Equatable {
